@@ -51,6 +51,28 @@
   checked: 2026-10-24
   verified_by: Bryan Chen
 
+# IRS Instructions for Form 2290: due "by the last day of the month following the month of first use"; a truck first
+# used in July, when the tax period starts, files by August 31 (Example 1). The window is that August.
+- id: form-2290
+  name: Form 2290 heavy vehicle use tax (trucks first used in July)
+  start: "08-01"
+  end: "08-31"
+  lead_days: 14
+  source_url: https://www.irs.gov/instructions/i2290
+  checked: 2026-11-27
+  verified_by: null
+
+# IRS Instructions for Forms 1099-MISC and 1099-NEC: "Section 6071(c) requires you to file Form 1099-NEC on or before
+# January 31." The window is that January, for carriers who pay owner-operators as contractors.
+- id: form-1099-nec
+  name: Form 1099-NEC filing (contractor pay, such as owner-operators)
+  start: "01-01"
+  end: "01-31"
+  lead_days: 14
+  source_url: https://www.irs.gov/instructions/i1099mec
+  checked: 2026-11-27
+  verified_by: null
+
 # NOAA: "meteorological winter includes December, January, and February." 02-28 also covers leap years but one day.
 - id: winter-weather
   name: Winter weather (meteorological winter)

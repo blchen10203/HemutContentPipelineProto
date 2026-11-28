@@ -52,6 +52,6 @@ def test_competitor_named_in_free_text_and_by_claim():
     assert {v.span for v in violations if v.code == "COMPETITOR_NAME"} == {"Alvys", "McLeod"}
 
 
-def test_only_the_approved_mcleod_wording_passes():
+def test_competitor_beside_a_claim_wording_fails():
     violations, _ = check(GOLDEN / "bad" / "competitor_beside_allowed_phrase.yaml")
     assert [v.span for v in violations if v.code == "COMPETITOR_NAME"] == ["McLeod"]  # the title, not the claim

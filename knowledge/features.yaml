@@ -16,7 +16,7 @@
   screenshots: []
 - id: dispatch-board-hos
   label: Dispatch board with hours of service
-  hemut_feature: Hours of service shown on the dispatch board when a load is assigned
+  hemut_feature: On Command Pro, hours of service in view before a load is assigned
   claim_ids: [feature-hos-at-assignment, feature-dispatch-board]
   screenshots: []
 - id: published-pricing
@@ -31,8 +31,8 @@
   screenshots: []
 - id: self-serve-setup
   label: Self-serve setup
-  hemut_feature: Self-serve setup, dispatching the same afternoon, able to run beside the old TMS
-  claim_ids: [setup-same-afternoon, setup-what-comes-across, feature-beside-legacy-tms]
+  hemut_feature: Self-serve setup, dispatching the same afternoon, with real loads run through the trial
+  claim_ids: [setup-same-afternoon, setup-what-comes-across, trial-no-card]
   screenshots: []
 - id: detention
   label: Detention tracking
@@ -68,4 +68,23 @@
   label: Backhaul finding
   hemut_feature: On Command Pro, backhauls found before a truck sits
   claim_ids: [hemi-desk-dispatch]
+  screenshots: []
+
+- id: driver-settlements
+  label: Driver settlements
+  hemut_feature: Driver pay worked out from the loads run, with settlement statements
+    ready to send
+  claim_ids:
+  - feature-driver-settlements-1
+  - feature-driver-settlements-2
+  screenshots: []
+
+- id: clean-truck-check
+  label: Clean Truck Check
+  hemut_feature: Every truck's Clean Truck Check deadline and pass or fail warning,
+    from the ELD, free
+  claim_ids:
+  - feature-clean-truck-check-1
+  - feature-clean-truck-check-2
+  - feature-clean-truck-check-3
   screenshots: []

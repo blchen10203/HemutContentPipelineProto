@@ -42,7 +42,7 @@ def test_no_claim_wording_contains_a_banned_word():
 
 
 # Phrasings that state the value another way: "Over 30 trucks" (value 31), "about five minutes" (value 5).
-VALUE_IN_WORDS = {"enterprise-threshold", "setup-signup-minutes"}
+VALUE_IN_WORDS = {"enterprise-threshold"}
 
 
 def test_numeric_claim_wordings_state_their_value():

@@ -220,7 +220,7 @@ def test_unpriced_model_and_unreported_thinking_stay_unknown():
 
 
 # Parallel drafts: one good post per angle, each with its own title, so a draft found under the wrong angle shows.
-POSTS = [golden("good", n) for n in ("reddit_ifta", "tracking_link", "mcleod_integration")]
+POSTS = [golden("good", n) for n in ("reddit_ifta", "tracking_link", "integrations")]
 TITLES = [json.loads(p)["title"] for p in POSTS]
 
 

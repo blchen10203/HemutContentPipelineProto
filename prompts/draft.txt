@@ -14,7 +14,7 @@ Before you answer, reread every word you wrote yourself (title, body, stat card 
 - A plan name: Command Pro and Command All-in appear only inside a claim's wording. In your own words say "the trial", "every plan" or "the whole product".
 
 Build each sentence around the wording, so the wording reads as part of the sentence:
-- Good: "Run it on your own loads for {{claim:trial-loads-per-truck}}."
+- Good: "On Hemut, a small office pays {{claim:command-10-truck-price}}."
 - Bad: a lead-in that ends in a colon, then the wording alone on its own line or as a fragment ("Here's what it covers:", "For context:", "This is not a separate purchase:").
 - A wording whose first word is a capitalized ordinary word ("A", "Free", "Every", "No", "Your") starts its sentence or list item; never put it after "with", "and" or other words mid-sentence. Names and acronyms (Command, Hemi, IFTA, ELD) can go anywhere.
 - If no wording of a claim fits the sentence you want, write a different sentence or leave the claim out. Never bend the sentence so it reads awkwardly around the wording.

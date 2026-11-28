@@ -18,6 +18,8 @@ URLS = {
     "roi-case-studies": "https://hemut.com/roi-case-studies",
     "iftach-carriers": "https://www.iftach.org/Carriers/",  # IFTA quarterly due dates
     "nhc-climo": "https://www.nhc.noaa.gov/climo/",  # official Atlantic hurricane season dates
+    "irs-i2290": "https://www.irs.gov/instructions/i2290",  # Form 2290 due date (heavy vehicle use tax)
+    "irs-i1099mec": "https://www.irs.gov/instructions/i1099mec",  # Form 1099-NEC filing deadline
 }
 OUT = Path(__file__).parent / "knowledge" / "sources"
 SKIP = {"script", "style", "noscript", "template", "svg"}

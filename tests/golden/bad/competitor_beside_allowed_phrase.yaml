@@ -1,4 +1,4 @@
-# The approved integration wording passes; a second, free mention of McLeod still fails.
+# A claim wording beside a free mention of McLeod still fails: no competitor name is allowed anywhere.
 post:
   title: "Leaving McLeod?"
   body: 'Command connects with what you already run: {{claim:feature-integrations}}.'

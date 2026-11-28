@@ -1,4 +1,4 @@
-# Every fact allowed in copy. Built only from the snapshots in knowledge/sources/ (2026-10-23).
+# Every fact allowed in copy. Built only from the snapshots in knowledge/sources/ (re-checked against the 2026-11-27 llms-full and /pricing).
 # Loaded and checked by knowledge/loader.py into schemas.Claim.
 #
 # Rules for this file:
@@ -11,29 +11,31 @@
 #   unless a human approval says so (noted on the entry).
 # - llms-full says the pricing page wins on disagreement, so price facts cite the pricing page where it states them.
 
-# ---------------------------------------------------------------- Prices (base + bands)
+# ---------------------------------------------------------------- Prices (base + per-truck rate)
+# 2026-11-27: hemut.com replaced the 4–15 / 16–30 bands with one rate per plan for trucks 4–30, cut the trial to
+# 14 days with no load limit, and repriced the agents. The band, agent-tier and 5-loads entries were removed.
 
 - id: command-base-price
   type: price
   value: 99
   unit: USD/month
   phrasings: ["Command starts at $99 a month with 3 trucks included", "$99 a month, which includes your first 3 trucks"]
-  context: "Includes the first 3 trucks only; per-truck band rates apply after that. Fleets of 31+ trucks are Enterprise."
+  context: "Includes the first 3 trucks only; a per-truck rate applies after that. Fleets of 31+ trucks are Enterprise."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
-# Pricing page shows only 10-truck totals for Pro/All-in; base prices below are from llms-full and match (521 - 7x39 = 248; 599 - 7x43 = 298).
+# Pricing page shows only 10-truck totals for Pro/All-in; base prices below are from llms-full and match (528 - 7x40 = 248; 613 - 7x45 = 298).
 - id: command-pro-base-price
   type: price
   value: 248
   unit: USD/month
   phrasings: ["Command Pro starts at $248 a month with 3 trucks included"]
-  context: "Includes the first 3 trucks only; per-truck band rates apply after that."
+  context: "Includes the first 3 trucks only; a per-truck rate applies after that."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: command-all-in-base-price
@@ -41,164 +43,131 @@
   value: 298
   unit: USD/month
   phrasings: ["Command All-in starts at $298 a month with 3 trucks included"]
-  context: "Includes the first 3 trucks only; per-truck band rates apply after that."
+  context: "Includes the first 3 trucks only; a per-truck rate applies after that."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
-- id: command-band-4-15
+- id: command-per-truck
   type: price
-  value: 29
+  value: 30
   unit: USD/truck/month
-  phrasings: ["$29 a month per truck for trucks 4–15 on Command"]
-  context: "Applies only to trucks 4–15. Bands work like tax brackets: each rate applies only to the trucks inside its own band."
+  phrasings: ["$30 a month per truck for trucks 4 to 30 on Command"]
+  context: "Applies to trucks 4 to 30. The first 3 trucks are in the base price. Fleets of 31+ trucks are Enterprise."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
-- id: command-band-16-30
+- id: command-pro-per-truck
   type: price
-  value: 24
+  value: 40
   unit: USD/truck/month
-  phrasings: ["$24 a month per truck for trucks 16–30 on Command"]
-  context: "Applies only to trucks 16–30. Fleets of 31+ trucks are Enterprise."
+  phrasings: ["$40 a month per truck for trucks 4 to 30 on Command Pro"]
+  context: "Applies to trucks 4 to 30. The first 3 trucks are in the base price. Fleets of 31+ trucks are Enterprise."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
-- id: command-pro-band-4-15
+- id: command-all-in-per-truck
   type: price
-  value: 39
+  value: 45
   unit: USD/truck/month
-  phrasings: ["$39 a month per truck for trucks 4–15 on Command Pro"]
-  context: "Applies only to trucks 4–15, like a tax bracket."
+  phrasings: ["$45 a month per truck for trucks 4 to 30 on Command All-in"]
+  context: "Applies to trucks 4 to 30. The first 3 trucks are in the base price. Fleets of 31+ trucks are Enterprise."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
-- id: command-pro-band-16-30
+- id: adding-a-truck-adds-its-rate
   type: price
-  value: 34
-  unit: USD/truck/month
-  phrasings: ["$34 a month per truck for trucks 16–30 on Command Pro"]
-  context: "Applies only to trucks 16–30. Fleets of 31+ trucks are Enterprise."
+  value: "Adding a truck adds exactly its own rate; nothing is re-priced"
+  phrasings: ["Adding a truck adds exactly its own rate, and nothing is re-priced"]
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
-  requires_approval: false
-
-- id: command-all-in-band-4-15
-  type: price
-  value: 43
-  unit: USD/truck/month
-  phrasings: ["$43 a month per truck for trucks 4–15 on Command All-in"]
-  context: "Applies only to trucks 4–15, like a tax bracket."
-  source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
-  requires_approval: false
-
-- id: command-all-in-band-16-30
-  type: price
-  value: 38
-  unit: USD/truck/month
-  phrasings: ["$38 a month per truck for trucks 16–30 on Command All-in"]
-  context: "Applies only to trucks 16–30. Fleets of 31+ trucks are Enterprise."
-  source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
-  requires_approval: false
-
-- id: bands-work-like-tax-brackets
-  type: price
-  value: "Each per-truck rate applies only to the trucks inside its own band"
-  phrasings: ["The bands work the way tax brackets do: each rate only applies to the trucks inside its own band", "You are never re-priced from scratch for adding one truck"]
-  source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 # ---------------------------------------------------------------- Prices (fleet totals)
 
 - id: command-6-truck-price
   type: price
-  value: 186
+  value: 189
   unit: USD/month
-  phrasings: ["$186 a month for 6 trucks on Command"]
+  phrasings: ["$189 a month for 6 trucks on Command"]
   context: "Command plan only."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: command-10-truck-price
   type: price
-  value: 302
+  value: 309
   unit: USD/month
-  phrasings: ["A 10-truck fleet pays $302 a month on Command", "$302 a month for 10 trucks on Command"]
+  phrasings: ["A 10-truck fleet pays $309 a month on Command", "$309 a month for 10 trucks on Command"]
   context: "Command plan only."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: command-15-truck-price
   type: price
-  value: 447
+  value: 459
   unit: USD/month
-  phrasings: ["$447 a month for 15 trucks on Command"]
+  phrasings: ["$459 a month for 15 trucks on Command"]
   context: "Command plan only."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: command-20-truck-price
   type: price
-  value: 567
+  value: 609
   unit: USD/month
-  phrasings: ["$567 a month for 20 trucks on Command"]
+  phrasings: ["$609 a month for 20 trucks on Command"]
   context: "Command plan only."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: command-30-truck-price
   type: price
-  value: 807
+  value: 909
   unit: USD/month
-  phrasings: ["$807 a month for 30 trucks on Command"]
+  phrasings: ["$909 a month for 30 trucks on Command"]
   context: "Command plan only. 30 trucks is the largest self-serve fleet; 31+ is Enterprise."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: command-pro-10-truck-price
   type: price
-  value: 521
+  value: 528
   unit: USD/month
-  phrasings: ["$521 a month for 10 trucks on Command Pro"]
+  phrasings: ["$528 a month for 10 trucks on Command Pro"]
   context: "Command Pro plan only."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: command-all-in-10-truck-price
   type: price
-  value: 599
+  value: 613
   unit: USD/month
-  phrasings: ["$599 a month for 10 trucks on Command All-in"]
+  phrasings: ["$613 a month for 10 trucks on Command All-in"]
   context: "Command All-in plan only."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 # ---------------------------------------------------------------- Pricing terms
@@ -209,8 +178,8 @@
   unit: trucks
   phrasings: ["Your first 3 trucks are included in every plan"]
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: only-trucks-are-billed
@@ -218,8 +187,8 @@
   value: "Dispatchers, drivers and trailers are never counted; you pay only for trucks"
   phrasings: ["Dispatchers, drivers and trailers are never counted, so you pay only for trucks", "Add as many dispatchers as your office needs"]
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: what-counts-as-a-truck
@@ -227,8 +196,8 @@
   value: "Any tractor you dispatch in Command, whether you own it or the driver does"
   phrasings: ["A truck is any tractor you dispatch in Command, whether you own it or the driver does"]
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: enterprise-threshold
@@ -238,8 +207,8 @@
   phrasings: ["Fleets of 31 trucks or more are Enterprise, priced to the operation", "Over 30 trucks? Enterprise is priced to your operation"]
   context: "Enterprise has no published price; it is quoted. Includes EDI connections and data migration."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: enterprise-includes
@@ -248,8 +217,8 @@
   phrasings: ["Enterprise is priced around your operation, including the EDI connections and the migration off the system you run today"]
   context: "Enterprise only (31+ trucks)."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: prices-published
@@ -258,28 +227,40 @@
   phrasings: ["Every rate is published on hemut.com/pricing, with no quote to request", "Self-serve plans are published, and only fleets of 31 trucks or more are quoted"]
   context: "Enterprise (31+ trucks) is quoted, so never say 'every price' without the self-serve qualifier."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
+# CONFLICT: /pricing says "There is no free tier" in its trial answers, and also offers owner-operators (1 to 3 trucks) a
+# $0 plan in the Hemut app (owner-operator-app-free). Both are kept; the context below keeps them apart.
 - id: no-free-tier
   type: price
   value: "There is no free tier"
   phrasings: ["There is no free tier"]
-  context: "The free trial ends; a card is required to continue."
+  context: "About Command plans only: the free trial ends and a card is required to continue. Owner-operators with 1 to 3 trucks get the Hemut app free, so never use this in a post for owner-operators."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
+  requires_approval: false
+
+- id: owner-operator-app-free
+  type: price
+  value: "The Hemut app is free for owner-operators with 1 to 3 trucks"
+  phrasings: ["For owner-operators with 1 to 3 trucks, the Hemut app is free, with no card and no trial clock"]
+  context: "Owner-operators with 1 to 3 trucks, signing up in the Hemut app (not Command) with their USDOT number."
+  source_url: https://hemut.com/pricing
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: no-setup-fee
   type: price
   value: "No setup fee"
   phrasings: ["No setup fee"]
-  context: "Data migration is part of Enterprise pricing."
+  context: "The plans only. The voice agent has a one-time $500 setup fee (voice-agent-price), so never say this in a post about the voice agent. Data migration is part of Enterprise pricing."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: no-contract
@@ -288,35 +269,20 @@
   phrasings: ["No card, no contract, no implementation call"]
   context: "Self-serve plans. Large-fleet onboarding is scoped."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 # ---------------------------------------------------------------- Free trial
-# The snapshots also contain shorter trial wordings that drop the 5-loads condition
-# ("a 30 day free trial and no credit card" in llms-full; "Thirty days, no card." on /pricing).
-# They are deliberately NOT allowed phrasings here.
 
 - id: trial-days
   type: price
-  value: 30
+  value: 14
   unit: days
-  phrasings: ["Free for 30 days or 5 loads per truck, whichever comes first", "A free trial of 30 days or 5 loads per truck, whichever comes first, with no credit card"]
-  context: "Always '30 days or 5 loads per truck, whichever comes first'. Never state the 30 days alone."
+  phrasings: ["Free for 14 days, with no load limit", "A free trial of 14 days with no load limit and no credit card"]
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
-  requires_approval: false
-
-- id: trial-loads-per-truck
-  type: price
-  value: 5
-  unit: loads per truck
-  phrasings: ["30 days or 5 loads per truck, whichever comes first"]
-  context: "Always paired with the 30 days and 'whichever comes first'."
-  source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: trial-no-card
@@ -325,8 +291,8 @@
   phrasings: ["No credit card to start"]
   context: "A card is asked for when the trial ends."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: trial-runs-on-all-in
@@ -334,8 +300,8 @@
   value: "Every trial runs on Command All-in, the whole product"
   phrasings: ["Every trial is Command All-in: the whole product, not a sampler", "Every trial runs on Command All-in, so you can try every role before you pick a plan"]
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: trial-end
@@ -343,126 +309,60 @@
   value: "A card is required when the trial ends; the account locks until one is on file; nothing is deleted"
   phrasings: ["We ask for a card when the trial ends, and the account locks until one is on file. Nothing is deleted."]
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 # ---------------------------------------------------------------- Agent add-ons
 
-- id: email-agent-tier-300
+- id: email-agent-price
   type: price
-  value: 99
-  unit: USD/month
-  phrasings: ["The email agent is $99 a month for 300 emails sent"]
-  context: "Monthly allowance on top of any plan; 300 emails sent. Enterprise is scoped."
+  value: "Included on Command Pro and Command All-in, using the plan's Hemi AI credits"
+  phrasings: ["The email agent is included on Command Pro and Command All-in, using your plan's Hemi AI credits"]
+  context: "Not offered on Command. Only email sent to an outside address counts against the credits."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
-- id: email-agent-tier-750
+- id: voice-agent-price
   type: price
-  value: 199
-  unit: USD/month
-  phrasings: ["The email agent is $199 a month for 750 emails sent"]
-  context: "Monthly allowance on top of any plan; 750 emails sent."
+  value: 0.16
+  unit: USD/minute
+  phrasings: ["The voice agent is $0.16 a minute of talk time on a connected call, plus a one-time $500 setup"]
+  context: "On any plan, billed monthly in arrears with no minimum. Ringing, voicemail and unanswered calls are free. The $500 must always travel with the per-minute price. Enterprise is scoped."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
-  requires_approval: false
-
-- id: email-agent-tier-1500
-  type: price
-  value: 349
-  unit: USD/month
-  phrasings: ["The email agent is $349 a month for 1,500 emails sent"]
-  context: "Monthly allowance on top of any plan; 1,500 emails sent."
-  source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
-  requires_approval: false
-
-- id: voice-agent-tier-150
-  type: price
-  value: 99
-  unit: USD/month
-  phrasings: ["The voice agent is $99 a month for 150 connected calls"]
-  context: "Monthly allowance on top of any plan; 150 connected calls. Set up with Hemut. Enterprise is scoped."
-  source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
-  requires_approval: false
-
-- id: voice-agent-tier-400
-  type: price
-  value: 249
-  unit: USD/month
-  phrasings: ["The voice agent is $249 a month for 400 connected calls"]
-  context: "Monthly allowance on top of any plan; 400 connected calls."
-  source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
-  requires_approval: false
-
-- id: voice-agent-tier-800
-  type: price
-  value: 449
-  unit: USD/month
-  phrasings: ["The voice agent is $449 a month for 800 connected calls"]
-  context: "Monthly allowance on top of any plan; 800 connected calls."
-  source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
-  requires_approval: false
-
-- id: agents-from-99
-  type: price
-  value: 99
-  unit: USD/month
-  phrasings: ["Email and voice agents from $99 a month"]
-  context: "'from' must stay: $99 is the lowest tier of each agent. Added on top of any plan."
-  source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
-  requires_approval: false
-
-- id: agent-allowance-terms
-  type: price
-  value: "Allowances reset monthly, do not roll over, and the agent never stops mid-month"
-  phrasings: ["Allowances reset every billing month and do not roll over, and we tell you before you hit the ceiling — the agent never stops mid-month"]
-  context: "Each agent is a monthly allowance bought on top of any plan, not a contract."
-  source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: agent-setup
   type: feature
-  value: "Email agent: switch on yourself in Settings. Voice agent: set up with Hemut."
-  phrasings: ["Switch on the email agent yourself in Settings", "The voice agent is set up with us"]
+  value: "Email agent: included on Pro and All-in. Voice agent: set up with Hemut."
+  phrasings: ["The voice agent is set up with us"]
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: email-agent-does
   type: feature
   value: "Answers office email: load status, rate asks, document chases"
-  phrasings: ["The email agent answers the email your office spends its morning on — load status, rate asks, document chases"]
-  context: "Paid add-on, from $99 a month."
+  phrasings: ["The email agent answers the email your office spends its morning on: load status, rate asks, document chases"]
+  context: "Command Pro and Command All-in only (email-agent-price)."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: voice-agent-does
   type: feature
   value: "Makes and takes calls: check calls, driver ETAs, customer updates"
-  phrasings: ["The voice agent makes and takes the calls that move a load — check calls, driver ETAs, customer updates"]
-  context: "Paid add-on, from $99 a month. Hemut has not verified a backhaul-calling equivalent (see pcs-backhaul-booster)."
+  phrasings: ["The voice agent makes and takes the calls that move a load: check calls, driver ETAs, customer updates"]
+  context: "Paid add-on on any plan, priced per minute (voice-agent-price). It makes routine check calls; never say it calls for backhauls."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 # ---------------------------------------------------------------- Plan contents
@@ -473,26 +373,26 @@
   phrasings: ["Command runs the fleet day to day, with loads, dispatch and live tracking in one place"]
   context: "Base plan. Fuel tools = IFTA mileage, fuel card sync and fuel surcharge."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: plan-command-pro-includes
   type: product
-  value: "Everything in Command, plus auto-bid, rate intelligence, toll estimation, email quoting, RFP, driver ranking, Find Loads, lane routes, maintenance, DVIR, repair shops, trailer and tractor pools, trailer cargo state, safety scorecards, fault and idle analytics, reefer monitoring, claims, parts inventory, CARB"
+  value: "Everything in Command, plus auto-bid, rate intelligence, toll estimation, email quoting, RFP, driver ranking, Find Loads, lane routes, maintenance, DVIR, repair shops, trailer and tractor pools, trailer cargo state, safety scorecards, fault and idle analytics, reefer monitoring, claims, parts inventory, CARB, the full Playbooks library and builder"
   phrasings: ["Command Pro has everything in Command, plus the tools that price freight and win it"]
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: plan-command-all-in-includes
   type: product
-  value: "Everything in Pro, plus detention alerts, detailed shipper tracking links, custom reports and dashboards, financial planning, AI insights, usage analytics Pro, the full Playbooks library and builder, priority support"
+  value: "Everything in Pro, plus detention alerts, detailed shipper tracking links, custom reports and dashboards, financial planning, AI insights, usage analytics Pro, priority support"
   phrasings: ["Command All-in has everything in Pro, plus the reporting, planning and automation layer"]
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: starter-playbooks
@@ -500,20 +400,20 @@
   value: 5
   unit: playbooks
   phrasings: ["5 starter playbooks: late-delivery heads-up, revised ETA, overdue invoice chase, POD close-out, document expiring"]
-  context: "Command and Command Pro. Command All-in gets the full Playbooks library and builder instead."
+  context: "Command only. Command Pro and Command All-in get the full Playbooks library and builder instead."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: playbooks-full-library
   type: feature
   value: "The full Playbooks library and builder"
   phrasings: ["The full Playbooks library and builder"]
-  context: "Command All-in only."
+  context: "Command Pro and Command All-in."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: usage-analytics-tiers
@@ -522,8 +422,8 @@
   phrasings: ["Usage analytics: how your team uses Command"]
   context: "Lite on Command and Pro; Pro on All-in."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: starter-agents-every-plan
@@ -531,8 +431,8 @@
   value: "Starter agents are included in every plan; Command All-in adds the full agent library and a builder"
   phrasings: ["Starter agents are included in every plan", "Command All-in adds the full agent library and a builder: describe any job in a sentence and Hemi turns it into an agent"]
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 # ---------------------------------------------------------------- Products
@@ -543,8 +443,8 @@
   phrasings: ["Command is a full trucking TMS built as an AI operating system: dispatch, live tracking, documents, billing, settlements and IFTA, with AI agents built in"]
   context: "The product most carriers run on; the other products extend it."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: product-control
@@ -552,8 +452,8 @@
   value: "Control: Hemi, the freight assistant inside Command"
   phrasings: ["Control is Hemi, the freight assistant inside Command: you ask in plain words or by voice to find loads, track trucks, check rates and dispatch, and turn your SOPs into agents"]
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: product-forge
@@ -562,8 +462,8 @@
   phrasings: ["Forge is RFP and bid automation for carriers, so you build lane bids with your own pricing method and answer RFPs in a fraction of the time"]
   context: "'a fraction of the time' is the source's wording; no number is published, so never put one on it."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: product-custom
@@ -572,8 +472,8 @@
   phrasings: ["Custom is a custom system for an operation no platform fits, delivered in phases"]
   context: "Part of an Enterprise engagement."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: product-hemut-diesel
@@ -582,8 +482,8 @@
   phrasings: ["Hemut Diesel is a fuel card with fleet discounts and nationwide coverage, with software and support included"]
   context: "No discount amount is published; never state one."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: product-free-carrier-tools
@@ -591,8 +491,8 @@
   value: "Free carrier tools: USDOT and MC carrier lookup and plain guides to UCR, MCS-150, IFTA, BOC-3 and DOT inspections"
   phrasings: ["A free USDOT and MC carrier lookup", "Plain guides to UCR, MCS-150, IFTA, BOC-3 and DOT inspections"]
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: product-hemi
@@ -601,8 +501,8 @@
   phrasings: ["Hemi is the personal assistant built into Hemut. It turns rate cons into loads, keeps customers updated, chases PODs, sends invoices and works out driver pay.", "Your team only handles what Hemi flags"]
   context: "Desks vary by plan (see hemi-desk-* entries)."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 # ---------------------------------------------------------------- Hemi desks
@@ -613,8 +513,8 @@
   phrasings: ["Rate confirmations become loads", "Nobody retypes an email again"]
   context: "Every plan."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: hemi-desk-check-calls-tracking
@@ -623,8 +523,8 @@
   phrasings: ["Customers warned before a load runs late", "Revised ETAs sent when plans change"]
   context: "Every plan."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: hemi-desk-pod-paperwork
@@ -633,8 +533,8 @@
   phrasings: ["PODs chased until they are in", "Expiring documents flagged before they lapse"]
   context: "Every plan."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: hemi-desk-billing
@@ -643,8 +543,8 @@
   phrasings: ["Delivered loads become invoices", "Factoring packets ready to send"]
   context: "Every plan."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: hemi-desk-payments-collections
@@ -653,18 +553,18 @@
   phrasings: ["Overdue invoices chased", "Short pays and deductions surfaced"]
   context: "Every plan."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: hemi-desk-settlements-ifta
   type: feature
   value: "Driver pay worked out from the loads run; settlement statements ready to send; IFTA quarters built from your miles and fuel"
-  phrasings: ["Driver pay worked out from the loads run", "IFTA quarters built from your miles and fuel"]
+  phrasings: ["Driver pay worked out from the loads run", "IFTA quarters built from your miles and fuel", "Settlement statements ready to send"]
   context: "Every plan."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: hemi-desk-dispatch
@@ -673,8 +573,8 @@
   phrasings: ["The right driver ranked for every load", "Backhauls found before a truck sits"]
   context: "Command Pro and up only."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: hemi-desk-detention
@@ -683,8 +583,8 @@
   phrasings: ["Detention flagged while the truck waits", "Time at the dock on record, ready to bill with the load"]
   context: "Command All-in only."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: hemi-desk-any-job
@@ -693,8 +593,8 @@
   phrasings: ["Describe the job in a sentence and Hemi turns it into an agent"]
   context: "Command All-in only."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 # ---------------------------------------------------------------- Command features
@@ -702,11 +602,11 @@
 - id: feature-rate-cons-from-email
   type: feature
   value: "Rate confirmations that arrive by email are read and turned into orders"
-  phrasings: ["A rate confirmation that arrives by email is read and turned into an order, so the office reviews instead of retyping"]
+  phrasings: ["Rate confirmations that arrive by email are read and turned into orders"]
   context: "A load can also be keyed in by hand."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: feature-dispatch-board
@@ -715,27 +615,28 @@
   phrasings: ["One board for loads, drivers, movements, tractors and trailers"]
   context: "Ranked driver assignment is Command Pro and up."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: feature-hos-at-assignment
   type: feature
-  value: "The dispatcher board shows a driver's hours of service at the moment you assign a load"
-  phrasings: ["The dispatcher board shows a driver's hours of service at the moment you put a load on them"]
-  source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  value: "On Command Pro and up, hours of service are in view before you assign a load"
+  phrasings: ["On Command Pro, hours of service are in view before you assign a load"]
+  context: "Command Pro and up only (the Dispatch desk on /pricing)."
+  source_url: https://hemut.com/pricing
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: feature-driver-ranking
   type: feature
-  value: "On Command Pro, drivers are ranked for each load"
-  phrasings: ["On Command Pro, drivers are ranked for each load so the assignment starts from a short list"]
-  context: "Command Pro and up only."
-  source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  value: "On Command Pro and up, the right driver is ranked for every load"
+  phrasings: ["On Command Pro, the right driver is ranked for every load"]
+  context: "Command Pro and up only (the Dispatch desk on /pricing)."
+  source_url: https://hemut.com/pricing
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: feature-tracking
@@ -743,42 +644,40 @@
   value: "ELD hours of service, live truck positions and proactive ETAs"
   phrasings: ["Live truck positions and proactive ETAs"]
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
-# CONFLICT: llms-full lists "a tracking link a customer can open" under Command with no plan limit,
-# and says "ELD positions feed a tracking page you can send a customer; detailed shipper links are on Command All-in".
-# The /pricing table describes "Detailed shipper tracking links: A link your customer opens to follow their load"
-# as All-in only. Chelsey Sheng approved both as true on 2026-10-27: the tracking page is on every plan,
-# detailed shipper links are All-in only (llms-full's own wording).
+# CONFLICT: llms-full lists "a tracking link a customer can open" with no plan limit. The /pricing table describes
+# "Detailed shipper tracking links: A link your customer opens to follow their load" as All-in only.
+# Chelsey Sheng approved both as true on 2026-10-27: the basic link is on every plan, detailed shipper links are All-in only.
 - id: feature-customer-tracking-link
   type: feature
   value: "A tracking link a customer can open"
-  phrasings: ["ELD positions feed a tracking page you can send a customer"]
-  context: "Every plan, per llms-full. Detailed shipper tracking links are a separate All-in feature (feature-detailed-shipper-tracking-links)."
+  phrasings: ["A tracking link a customer can open"]
+  context: "The basic link. Detailed shipper tracking links are a separate Command All-in feature (feature-detailed-shipper-tracking-links)."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: feature-detailed-shipper-tracking-links
   type: feature
   value: "Detailed shipper tracking links: a link your customer opens to follow their load"
   phrasings: ["Detailed shipper tracking links on Command All-in"]
-  context: "Command All-in only, per the /pricing table. The basic customer tracking page is on every plan (feature-customer-tracking-link)."
+  context: "Command All-in only, per the /pricing table. The basic customer tracking link is feature-customer-tracking-link."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: feature-back-office-in-plans
   type: feature
-  value: "Invoicing, factoring exports, driver settlements, QuickBooks sync and IFTA quarterly reports are part of Command"
-  phrasings: ["Invoicing, factoring exports, driver settlements, QuickBooks sync and IFTA quarterly reports are part of Command, not separate purchases"]
+  value: "Invoices, driver settlements, QuickBooks sync and IFTA reports are part of the plans"
+  phrasings: ["Invoices, driver settlements, QuickBooks sync and IFTA reports are part of the plans"]
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: feature-compliance-expiry
@@ -786,46 +685,28 @@
   value: "Driver credential and document expiry turns into a renewal task before it lapses"
   phrasings: ["Driver credential and document expiry turns into a renewal task before it lapses"]
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
-- id: feature-beside-legacy-tms
+- id: feature-document-storage
   type: feature
-  value: "Command can connect to the TMS a carrier runs today, so dispatchers start in Hemut while the old system stays the record"
-  phrasings: ["Command can run beside your legacy TMS first, so you don't have to replace it on day one"]
-  context: "Part of an Enterprise engagement. llms-full's 'common mistakes' line omits this qualifier; keep it."
-  source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  value: "Registrations, permits and driver files in one place"
+  phrasings: ["Registrations, permits and driver files in one place"]
+  context: "Document storage, on every plan."
+  source_url: https://hemut.com/pricing
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: feature-integrations
   type: feature
-  value: "ELD, QuickBooks and McLeod integrations; factoring exports"
-  phrasings: ["ELD, QuickBooks and McLeod integrations, plus factoring exports"]
+  value: "Truck positions from Samsara, Motive, Geotab and Omnitracs; EFS fuel card imports; QuickBooks"
+  phrasings: ["Truck positions from Samsara, Motive, Geotab and Omnitracs, EFS fuel card imports and QuickBooks"]
   context: "EDI connections are part of Enterprise only."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
-  requires_approval: false
-
-- id: feature-driver-app
-  type: feature
-  value: "Hemut driver app: loads and paperwork from the phone"
-  phrasings: ["Drivers get their loads and paperwork in the Hemut driver app"]
-  source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
-  requires_approval: false
-
-- id: feature-one-current-version
-  type: feature
-  value: "One current version for every customer"
-  phrasings: ["Every customer is on the current version"]
-  source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: feature-roi-calculator
@@ -834,74 +715,61 @@
   phrasings: ["See what Hemut saves your fleet with the ROI calculator; every line shows its math", "Results need no email"]
   context: "Inputs: trucks, loads per truck per week, office staff cost per hour, plan, and whether the carrier factors."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 # ---------------------------------------------------------------- Setup steps
 
 - id: setup-signup-needs
   type: feature
-  value: "Your name, a work email and your USDOT number"
-  phrasings: ["All you need to start is your name, a work email and your USDOT number", "We read your company from the FMCSA register, so there is almost nothing to type"]
+  value: "Your name, a work email and your USDOT or MC number"
+  phrasings: ["All you need to start is your name, a work email and your USDOT or MC number", "We read your company from the FMCSA register, so there is almost nothing to type"]
   context: "Self-serve signup at command.hemut.com/signup."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
-  requires_approval: false
-
-- id: setup-signup-minutes
-  type: feature
-  value: 5
-  unit: minutes
-  phrasings: ["Self-serve signup in about five minutes"]
-  context: "'about' must stay; self-serve fleets only."
-  source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: setup-same-afternoon
   type: feature
   value: "Most small fleets dispatch the same afternoon"
-  phrasings: ["Most small fleets dispatch the same afternoon", "You can be dispatching the same afternoon"]
+  phrasings: ["You can be dispatching the same afternoon"]
   context: "Hemut has not measured or published a median; never turn this into a number of hours."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: setup-what-comes-across
   type: feature
-  value: "Customers, lanes and past loads from your inbox; drivers from a spreadsheet; ELD connects so trucks appear on the map"
-  phrasings: ["Customers, lanes and past loads are found in your inbox, drivers come in from a spreadsheet, and your ELD connects so trucks appear on the map"]
-  context: "Anything the old system holds that is not in your inbox or a spreadsheet needs an export from that system."
+  value: "A self-serve fleet connects its ELD and QuickBooks and runs real loads through the trial before deciding"
+  phrasings: ["Connect your ELD and QuickBooks, and run real loads through the 14 day trial before deciding"]
+  context: "Anything held only in the old system needs an export from it."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: setup-enterprise-team
   type: feature
-  value: "Fleets of 31+ trucks: a named Hemut team moves your data and EDI connections"
-  phrasings: ["For fleets of 31 trucks or more, a named Hemut team moves your data and EDI connections"]
-  context: "No fixed published timeline; it depends on your data and EDI partners."
+  value: "Fleets of 31+ trucks: a named Hemut team moves you off the TMS you run today, as part of Enterprise"
+  phrasings: ["For fleets of 31 trucks or more, a named Hemut team moves you off the TMS you run today"]
+  context: "Enterprise includes data migration and EDI connections. Command replaces the old TMS; it does not run beside it. No fixed published timeline."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 # ---------------------------------------------------------------- Company
 
-# Hemut's "preferred citation" paragraph in llms-full also says "a 30 day free trial and no credit card",
-# dropping the 5-loads condition the pricing page states. That clause is left out of the phrasing below.
 - id: company-what-is-hemut
   type: company
   value: "Hemut is the AI operating system for trucking carriers"
   phrasings: ["Hemut is the AI operating system for trucking carriers", "Its main product, Hemut Command, is a full TMS for asset-based carriers that puts dispatch, live tracking, documents, billing, settlements, IFTA and AI agents in one system"]
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: company-who-it-is-for
@@ -910,8 +778,8 @@
   phrasings: ["Built for asset-based trucking carriers, from a few trucks to large fleets"]
   context: "Small fleets sign up on their own; larger fleets and legacy-TMS connections work with a named Hemut team."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: company-founder
@@ -920,8 +788,8 @@
   phrasings: ["Founded by Loki Cheema, who ran his own trucking company in Fresno, California"]
   context: "Founded with a team he met at UCLA."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: company-investors
@@ -929,8 +797,8 @@
   value: "Backed by Y Combinator, Pioneer Fund, Sunset Ventures and other investors"
   phrasings: ["Backed by Y Combinator"]
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: company-launch
@@ -938,8 +806,8 @@
   value: "April 2026"
   phrasings: ["Launched to the broader market in April 2026"]
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: company-trxckwrld-co-owner
@@ -948,8 +816,8 @@
   phrasings: []  # record only: posts never mention the ownership (decided 2026-11-06)
   context: "Never mention in copy. Posts disclose by being visibly from Hemut."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 # CONFLICT: llms-full gives the legal and brand name as "Hemut"; the /pricing and /roi-case-studies footers
@@ -960,8 +828,8 @@
   phrasings: ["Hemut"]
   context: "llms-full: 'Legal and brand name: Hemut'. See company-footer-name."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: company-footer-name
@@ -970,8 +838,8 @@
   phrasings: ["Hemut Co"]
   context: "Site footer copyright line. The brand name in copy is company-legal-name ('Hemut')."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: company-links
@@ -979,8 +847,8 @@
   value: "hemut.com; signup at command.hemut.com/signup; support at hemut.com/support"
   phrasings: ["Start free at command.hemut.com/signup", "hemut.com/pricing"]
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: company-no-customer-count
@@ -989,8 +857,8 @@
   phrasings: []
   context: "Guard entry: never state or imply a number of Hemut customers."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: company-not-loadstop
@@ -998,8 +866,8 @@
   value: "Hemut is not LoadStop; LoadStop is a separate TMS made by another company"
   phrasings: ["Hemut is not LoadStop. LoadStop is a TMS made by a different company. Hemut makes Command."]
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: company-not-tracking-app-or-load-board
@@ -1007,8 +875,8 @@
   value: "Hemut is not only a tracking app and not a load board; Command is a full TMS"
   phrasings: ["Command is the system a carrier runs its own freight on, not a load board"]
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 # ---------------------------------------------------------------- Deadlines (IFTA quarterly filing calendar)
@@ -1053,6 +921,31 @@
   source_url: https://www.iftach.org/Carriers/
   source_snapshot: knowledge/sources/iftach-carriers_2026-10-24.txt
   checked: 2026-10-24
+  requires_approval: false
+
+# IRS Instructions for Form 2290: "Form 2290 must be filed by the last day of the month following the month of first use";
+# Example 1 files by August 31 for a truck first used in July. "If any due date falls on a Saturday, Sunday, or legal
+# holiday, file by the next business day."
+- id: form-2290-due
+  type: deadline
+  value: "The last day of the month after first use; August 31 for trucks first used in July"
+  phrasings: ["Form 2290 is due by the last day of the month after a truck is first used on public highways, or the next business day when that falls on a weekend or holiday", "For trucks first used in July, Form 2290 is due August 31, or the next business day when that falls on a weekend or holiday"]
+  context: "Heavy highway vehicles with a taxable gross weight of 55,000 pounds or more; the tax period runs July 1 to June 30. Hemut does not file Form 2290 or pay the tax: never say or imply it does."
+  source_url: https://www.irs.gov/instructions/i2290
+  source_snapshot: knowledge/sources/irs-i2290_2026-11-27.txt
+  checked: 2026-11-27
+  requires_approval: false
+
+# IRS Instructions for Forms 1099-MISC and 1099-NEC: "Section 6071(c) requires you to file Form 1099-NEC on or before
+# January 31" and "If any date shown falls on a Saturday, Sunday, or legal holiday ... the due date is the next business day."
+- id: form-1099-nec-due
+  type: deadline
+  value: "January 31"
+  phrasings: ["Form 1099-NEC is due to the IRS by January 31, or the next business day when that falls on a weekend or holiday"]
+  context: "The IRS filing date for nonemployee pay, such as owner-operators paid as contractors. The date for giving recipients their copy was not checked. Hemut does not produce or file 1099s: never say or imply it does."
+  source_url: https://www.irs.gov/instructions/i1099mec
+  source_snapshot: knowledge/sources/irs-i1099mec_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 # ---------------------------------------------------------------- Customers (approved by Chelsey Sheng, 2026-10-27)
@@ -1137,8 +1030,8 @@
   phrasings: ["PrimeLink Express, a carrier in Fresno, California, runs on Hemut Command"]
   context: "Named as a customer in llms-full; the ROI page snapshot does not name it."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 # Customer quotes are recorded for reference. CLAUDE.md bans testimonials and quotes in generated copy.
@@ -1148,8 +1041,8 @@
   phrasings: []
   context: "Raman, PrimeLink Express. Testimonial: not allowed in copy."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: customer-quote-james-cooper
@@ -1158,8 +1051,8 @@
   phrasings: []
   context: "James Cooper, COO; company not named on the page. Contains '20 systems'. Testimonial: not allowed in copy."
   source_url: https://hemut.com/pricing
-  source_snapshot: knowledge/sources/pricing_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/pricing_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 # ---------------------------------------------------------------- ROI metrics (approved by Chelsey Sheng, 2026-10-27)
@@ -1221,7 +1114,8 @@
   requires_approval: false
 
 # ---------------------------------------------------------------- Competitors (approved by Chelsey Sheng, 2026-10-27)
-# From Hemut's compare pages inside llms-full. Hemut opened the competitor pages on October 21, 2026.
+# From Hemut's compare pages inside llms-full (re-checked against the 2026-11-27 snapshot; entries no longer there were
+# removed). Hemut opened the competitor pages on October 29, 2026.
 
 # McLeod
 - id: mcleod-pricing
@@ -1230,8 +1124,8 @@
   phrasings: ["McLeod does not publish prices; its homepage offers a demo request"]
   context: "Per McLeod's pages as reviewed by Hemut, October 21, 2026."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: mcleod-trial
@@ -1240,8 +1134,8 @@
   phrasings: ["McLeod lists no free trial on the pages we reviewed"]
   context: "'on the pages we reviewed' must stay."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: mcleod-companies-served
@@ -1251,8 +1145,8 @@
   phrasings: ["McLeod reports 1200+ companies served on its homepage"]
   context: "Vendor's own homepage figure."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: mcleod-team-size
@@ -1261,8 +1155,8 @@
   unit: team members
   phrasings: ["McLeod reports 570+ team members on its homepage"]
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 # CONFLICT: McLeod's homepage says "140+" certified partners; FleetOwner (September 23, 2025) says
@@ -1274,8 +1168,8 @@
   phrasings: ["McLeod lists 140+ certified partners on its homepage"]
   context: "Per McLeod's homepage. Conflicts with mcleod-integration-partners-fleetowner."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: mcleod-integration-partners-fleetowner
@@ -1285,8 +1179,8 @@
   phrasings: ["About nine of McLeod's roughly 70 integration partners are AI providers, per FleetOwner"]
   context: "Per FleetOwner, September 23, 2025. Conflicts with mcleod-certified-partners."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: mcleod-ai
@@ -1295,17 +1189,8 @@
   phrasings: ["McLeod has RespondAI, its own inbox tool, and certifies outside AI order creation providers including Vooma, Everest and Drumkit"]
   context: "RespondAI per FleetOwner (September 2025); providers per IT Supply Chain (November 25, 2024)."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
-  requires_approval: false
-
-- id: mcleod-products-and-fit
-  type: competitor
-  value: "LoadMaster for carriers (incl. an LTL edition), PowerBroker for brokerages; fits large carriers, brokers and 3PLs with dedicated IT"
-  phrasings: ["McLeod is the deeper, longer-established system for large carriers and brokers, sold by demo and quote"]
-  source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 # PCS
@@ -1316,8 +1201,8 @@
   phrasings: ["PCS states its carrier product is for 50 to 1,000 trucks"]
   context: "Per PCS's carrier page."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: pcs-go-live
@@ -1327,8 +1212,8 @@
   phrasings: ["PCS says most carriers are up and running between 30 and 90 days after the contract is signed"]
   context: "Per PCS's FAQ."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: pcs-pricing-and-trial
@@ -1336,8 +1221,8 @@
   value: "Prices not published; demo request; no free trial on the pages reviewed"
   phrasings: ["PCS does not publish prices and lists no free trial on the pages we reviewed"]
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: pcs-cortex-ai
@@ -1347,27 +1232,8 @@
   phrasings: ["PCS's Cortex AI recommends drivers using 36+ data points"]
   context: "Cortex also ranks load opportunities and offers natural language search. Hemut ranks drivers on Pro but PCS describes more ranking inputs."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
-  requires_approval: false
-
-- id: pcs-backhaul-booster
-  type: competitor
-  value: "Backhaul Booster uses AI voice agents to make the calls to find backhauls"
-  phrasings: ["PCS's Backhaul Booster uses AI voice agents to call for backhauls"]
-  context: "Hemut has not verified a backhaul-calling equivalent."
-  source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
-  requires_approval: false
-
-- id: pcs-mobile-and-accounting
-  type: competitor
-  value: "PCS Mobile, described as free for drivers; AR/AP, payroll and driver settlement module"
-  phrasings: ["PCS offers PCS Mobile, described as free for drivers, and an accounting module for AR/AP, payroll and settlements"]
-  source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 # Trimble TMW
@@ -1376,28 +1242,8 @@
   value: "Prices not published ('get a quote'); no free trial on the pages reviewed"
   phrasings: ["Trimble TMW does not publish prices and lists no free trial on the pages we reviewed"]
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
-  requires_approval: false
-
-- id: tmw-version-requirements
-  type: competitor
-  value: "Browser and agent updates need TMW.Suite v2024.5, TruckMate v26.3 or Innovative v2025.3 or later"
-  phrasings: ["Trimble's browser and agent updates need TMW.Suite v2024.5, TruckMate v26.3 or Innovative v2025.3 or later"]
-  context: "Per FreightWaves, September 28, 2026."
-  source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
-  requires_approval: false
-
-- id: tmw-arc-agent-hours
-  type: competitor
-  value: 10
-  unit: agent hours per month
-  phrasings: ["Trimble's Arc Agent includes 10 agent hours a month in its single tier"]
-  source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: tmw-order-intake-agent
@@ -1406,8 +1252,8 @@
   phrasings: ["Trimble announced its Order Intake Agent on November 17, 2025 as a pre-release trial for TMW.Suite"]
   context: "Hemut could not confirm general availability."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: tmw-ecosystem-and-fit
@@ -1416,8 +1262,8 @@
   phrasings: ["TMW.Suite is an enterprise platform with the Trimble ecosystem behind it"]
   context: "Per FreightWaves (September 28, 2026), Trimble is adding browser views, APIs and an MCP layer to systems customers already run."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 # Alvys
@@ -1426,8 +1272,8 @@
   value: "Per load, quoted based on volume of loads; no per-seat charge; no dollar amounts published for its three plans"
   phrasings: ["Alvys charges per load, quoted on your volume, and does not publish dollar rates for its three plans"]
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: alvys-trial
@@ -1437,8 +1283,8 @@
   phrasings: ["Alvys lists a 14 day free trial on its Foundations plan"]
   context: "Foundations plan only."
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: alvys-go-live
@@ -1446,17 +1292,8 @@
   value: "under 2 to 4 weeks"
   phrasings: ["Alvys says go-live takes under 2 to 4 weeks, depending on plan and complexity"]
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
-  requires_approval: false
-
-- id: alvys-onboarding
-  type: competitor
-  value: "Onboarding included at no extra cost; no setup fee; month to month, no lock-in"
-  phrasings: ["Alvys states there is no lock-in, no setup fee and onboarding at no extra cost"]
-  source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: alvys-integrations
@@ -1465,8 +1302,8 @@
   unit: integrations
   phrasings: ["Alvys lists 120+ integrations at no extra cost"]
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: alvys-edi-partners
@@ -1475,8 +1312,8 @@
   unit: EDI partners included
   phrasings: ["Alvys includes 2 EDI partners on Growth and 5 on Scale"]
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: alvys-ai
@@ -1484,19 +1321,8 @@
   value: "AI load creation on Foundations; Foundry agentic platform; Insights AI is an add-on"
   phrasings: ["Alvys offers AI load creation on Foundations and its Foundry agentic platform; Insights AI is an add-on"]
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
-  requires_approval: false
-
-- id: alvys-customers
-  type: competitor
-  value: "3000+"
-  unit: MCs
-  phrasings: ["Alvys says it is trusted by 3000+ MCs, a vendor claim"]
-  context: "Vendor claim Hemut could not verify independently; 'vendor claim' must stay."
-  source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 # LoadStop
@@ -1505,8 +1331,8 @@
   value: "'Tailored Pricing' on every tier, no dollar amounts; subscription plus one-time setup; no free trial on the pages reviewed"
   phrasings: ["LoadStop lists 'Tailored Pricing' with a one-time setup charge and no dollar amounts"]
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: loadstop-tiers
@@ -1515,17 +1341,17 @@
   unit: trucks
   phrasings: ["LoadStop's tiers are Silver 5 to 25 trucks, Gold 26 to 100, Platinum 101 to 200, Enterprise 200+"]
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: loadstop-integrations-edi
   type: competitor
   value: "120+ integrations; native EDI included on every plan"
-  phrasings: ["LoadStop lists 120+ integrations and native EDI on every plan"]
+  phrasings: ["LoadStop lists native EDI on every plan"]
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: loadstop-uptime-sla
@@ -1534,8 +1360,8 @@
   unit: percent uptime SLA
   phrasings: ["LoadStop lists a 99.9% uptime SLA on every plan"]
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
 - id: loadstop-ai-toolkit
@@ -1543,17 +1369,67 @@
   value: "AI Toolkit bought separately: Load Build, Bid Automation, Exception Detection, Workflow Automation, Dispatch Planner, Document Validation"
   phrasings: ["LoadStop sells a separate AI Toolkit"]
   source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+  source_snapshot: knowledge/sources/llms-full_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
 
-- id: loadstop-customers
-  type: competitor
-  value: "500+"
-  unit: fleets and brokers
-  phrasings: ["LoadStop says it is trusted by 500+ fleets and brokers, a vendor claim"]
-  context: "Vendor claim; 'vendor claim' must stay."
-  source_url: https://hemut.com/llms-full.txt
-  source_snapshot: knowledge/sources/llms-full_2026-10-23.txt
-  checked: 2026-10-23
+- id: feature-driver-settlements-1
+  type: feature
+  value: Driver pay worked out from the loads run, with settlement statements ready
+    to send
+  phrasings:
+  - Driver pay worked out from the loads run
+  source_url: https://hemut.com/pricing
+  source_snapshot: knowledge/sources/driver-settlements_2026-11-27.txt
+  checked: 2026-11-27
   requires_approval: false
+  verified_by: Bryan Chen (avenues consultant)
+
+- id: feature-driver-settlements-2
+  type: feature
+  value: Driver pay worked out from the loads run, with settlement statements ready
+    to send
+  phrasings:
+  - Settlement statements ready to send
+  source_url: https://hemut.com/pricing
+  source_snapshot: knowledge/sources/driver-settlements_2026-11-27.txt
+  checked: 2026-11-27
+  requires_approval: false
+  verified_by: Bryan Chen (avenues consultant)
+
+- id: feature-clean-truck-check-1
+  type: feature
+  value: Every truck's Clean Truck Check deadline and pass or fail warning, from the
+    ELD, free
+  phrasings:
+  - Connect your ELD and see every truck's Clean Truck Check deadline and whether
+    it would pass, for free
+  source_url: https://hemut.com/clean-truck-check
+  source_snapshot: knowledge/sources/clean-truck-check_2026-11-27.txt
+  checked: 2026-11-27
+  requires_approval: false
+  verified_by: Bryan Chen (avenues consultant)
+
+- id: feature-clean-truck-check-2
+  type: feature
+  value: Every truck's Clean Truck Check deadline and pass or fail warning, from the
+    ELD, free
+  phrasings:
+  - We email you 90, 30 and 7 days before each deadline
+  source_url: https://hemut.com/clean-truck-check
+  source_snapshot: knowledge/sources/clean-truck-check_2026-11-27.txt
+  checked: 2026-11-27
+  requires_approval: false
+  verified_by: Bryan Chen (avenues consultant)
+
+- id: feature-clean-truck-check-3
+  type: feature
+  value: Every truck's Clean Truck Check deadline and pass or fail warning, from the
+    ELD, free
+  phrasings:
+  - One click books a certified Clean Truck Check tester
+  source_url: https://hemut.com/clean-truck-check
+  source_snapshot: knowledge/sources/clean-truck-check_2026-11-27.txt
+  checked: 2026-11-27
+  requires_approval: false
+  verified_by: Bryan Chen (avenues consultant)

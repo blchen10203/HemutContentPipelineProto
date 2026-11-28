@@ -1,4 +1,4 @@
-# McLeod named only through the approved feature-integrations wording (voice.yaml allowed_competitor_phrases).
+# The integrations wording names ELD vendors and QuickBooks, none of them competitors.
 post:
   title: "Your books and your ELD, in one place"
   body: 'Hemut Command connects with what you already run: {{claim:feature-integrations}}.'

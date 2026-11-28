@@ -8,45 +8,36 @@ Claims under "Approval required" need human sign-off before a post may use them.
 
 ## Prices
 
-- "Command starts at $99 a month with 3 trucks included" or "$99 a month, which includes your first 3 trucks" Context: Includes the first 3 trucks only; per-truck band rates apply after that. Fleets of 31+ trucks are Enterprise. `command-base-price`
-- "Command Pro starts at $248 a month with 3 trucks included" Context: Includes the first 3 trucks only; per-truck band rates apply after that. `command-pro-base-price`
-- "Command All-in starts at $298 a month with 3 trucks included" Context: Includes the first 3 trucks only; per-truck band rates apply after that. `command-all-in-base-price`
-- "$29 a month per truck for trucks 4–15 on Command" Context: Applies only to trucks 4–15. Bands work like tax brackets: each rate applies only to the trucks inside its own band. `command-band-4-15`
-- "$24 a month per truck for trucks 16–30 on Command" Context: Applies only to trucks 16–30. Fleets of 31+ trucks are Enterprise. `command-band-16-30`
-- "$39 a month per truck for trucks 4–15 on Command Pro" Context: Applies only to trucks 4–15, like a tax bracket. `command-pro-band-4-15`
-- "$34 a month per truck for trucks 16–30 on Command Pro" Context: Applies only to trucks 16–30. Fleets of 31+ trucks are Enterprise. `command-pro-band-16-30`
-- "$43 a month per truck for trucks 4–15 on Command All-in" Context: Applies only to trucks 4–15, like a tax bracket. `command-all-in-band-4-15`
-- "$38 a month per truck for trucks 16–30 on Command All-in" Context: Applies only to trucks 16–30. Fleets of 31+ trucks are Enterprise. `command-all-in-band-16-30`
-- "The bands work the way tax brackets do: each rate only applies to the trucks inside its own band" or "You are never re-priced from scratch for adding one truck" `bands-work-like-tax-brackets`
-- "$186 a month for 6 trucks on Command" Context: Command plan only. `command-6-truck-price`
-- "A 10-truck fleet pays $302 a month on Command" or "$302 a month for 10 trucks on Command" Context: Command plan only. `command-10-truck-price`
-- "$447 a month for 15 trucks on Command" Context: Command plan only. `command-15-truck-price`
-- "$567 a month for 20 trucks on Command" Context: Command plan only. `command-20-truck-price`
-- "$807 a month for 30 trucks on Command" Context: Command plan only. 30 trucks is the largest self-serve fleet; 31+ is Enterprise. `command-30-truck-price`
-- "$521 a month for 10 trucks on Command Pro" Context: Command Pro plan only. `command-pro-10-truck-price`
-- "$599 a month for 10 trucks on Command All-in" Context: Command All-in plan only. `command-all-in-10-truck-price`
+- "Command starts at $99 a month with 3 trucks included" or "$99 a month, which includes your first 3 trucks" Context: Includes the first 3 trucks only; a per-truck rate applies after that. Fleets of 31+ trucks are Enterprise. `command-base-price`
+- "Command Pro starts at $248 a month with 3 trucks included" Context: Includes the first 3 trucks only; a per-truck rate applies after that. `command-pro-base-price`
+- "Command All-in starts at $298 a month with 3 trucks included" Context: Includes the first 3 trucks only; a per-truck rate applies after that. `command-all-in-base-price`
+- "$30 a month per truck for trucks 4 to 30 on Command" Context: Applies to trucks 4 to 30. The first 3 trucks are in the base price. Fleets of 31+ trucks are Enterprise. `command-per-truck`
+- "$40 a month per truck for trucks 4 to 30 on Command Pro" Context: Applies to trucks 4 to 30. The first 3 trucks are in the base price. Fleets of 31+ trucks are Enterprise. `command-pro-per-truck`
+- "$45 a month per truck for trucks 4 to 30 on Command All-in" Context: Applies to trucks 4 to 30. The first 3 trucks are in the base price. Fleets of 31+ trucks are Enterprise. `command-all-in-per-truck`
+- "Adding a truck adds exactly its own rate, and nothing is re-priced" `adding-a-truck-adds-its-rate`
+- "$189 a month for 6 trucks on Command" Context: Command plan only. `command-6-truck-price`
+- "A 10-truck fleet pays $309 a month on Command" or "$309 a month for 10 trucks on Command" Context: Command plan only. `command-10-truck-price`
+- "$459 a month for 15 trucks on Command" Context: Command plan only. `command-15-truck-price`
+- "$609 a month for 20 trucks on Command" Context: Command plan only. `command-20-truck-price`
+- "$909 a month for 30 trucks on Command" Context: Command plan only. 30 trucks is the largest self-serve fleet; 31+ is Enterprise. `command-30-truck-price`
+- "$528 a month for 10 trucks on Command Pro" Context: Command Pro plan only. `command-pro-10-truck-price`
+- "$613 a month for 10 trucks on Command All-in" Context: Command All-in plan only. `command-all-in-10-truck-price`
 - "Your first 3 trucks are included in every plan" `trucks-included`
 - "Dispatchers, drivers and trailers are never counted, so you pay only for trucks" or "Add as many dispatchers as your office needs" `only-trucks-are-billed`
 - "A truck is any tractor you dispatch in Command, whether you own it or the driver does" `what-counts-as-a-truck`
 - "Fleets of 31 trucks or more are Enterprise, priced to the operation" or "Over 30 trucks? Enterprise is priced to your operation" Context: Enterprise has no published price; it is quoted. Includes EDI connections and data migration. `enterprise-threshold`
 - "Enterprise is priced around your operation, including the EDI connections and the migration off the system you run today" Context: Enterprise only (31+ trucks). `enterprise-includes`
 - "Every rate is published on hemut.com/pricing, with no quote to request" or "Self-serve plans are published, and only fleets of 31 trucks or more are quoted" Context: Enterprise (31+ trucks) is quoted, so never say 'every price' without the self-serve qualifier. `prices-published`
-- "There is no free tier" Context: The free trial ends; a card is required to continue. `no-free-tier`
-- "No setup fee" Context: Data migration is part of Enterprise pricing. `no-setup-fee`
+- "There is no free tier" Context: About Command plans only: the free trial ends and a card is required to continue. Owner-operators with 1 to 3 trucks get the Hemut app free, so never use this in a post for owner-operators. `no-free-tier`
+- "For owner-operators with 1 to 3 trucks, the Hemut app is free, with no card and no trial clock" Context: Owner-operators with 1 to 3 trucks, signing up in the Hemut app (not Command) with their USDOT number. `owner-operator-app-free`
+- "No setup fee" Context: The plans only. The voice agent has a one-time $500 setup fee (voice-agent-price), so never say this in a post about the voice agent. Data migration is part of Enterprise pricing. `no-setup-fee`
 - "No card, no contract, no implementation call" Context: Self-serve plans. Large-fleet onboarding is scoped. `no-contract`
-- "Free for 30 days or 5 loads per truck, whichever comes first" or "A free trial of 30 days or 5 loads per truck, whichever comes first, with no credit card" Context: Always '30 days or 5 loads per truck, whichever comes first'. Never state the 30 days alone. `trial-days`
-- "30 days or 5 loads per truck, whichever comes first" Context: Always paired with the 30 days and 'whichever comes first'. `trial-loads-per-truck`
+- "Free for 14 days, with no load limit" or "A free trial of 14 days with no load limit and no credit card" `trial-days`
 - "No credit card to start" Context: A card is asked for when the trial ends. `trial-no-card`
 - "Every trial is Command All-in: the whole product, not a sampler" or "Every trial runs on Command All-in, so you can try every role before you pick a plan" `trial-runs-on-all-in`
 - "We ask for a card when the trial ends, and the account locks until one is on file. Nothing is deleted." `trial-end`
-- "The email agent is $99 a month for 300 emails sent" Context: Monthly allowance on top of any plan; 300 emails sent. Enterprise is scoped. `email-agent-tier-300`
-- "The email agent is $199 a month for 750 emails sent" Context: Monthly allowance on top of any plan; 750 emails sent. `email-agent-tier-750`
-- "The email agent is $349 a month for 1,500 emails sent" Context: Monthly allowance on top of any plan; 1,500 emails sent. `email-agent-tier-1500`
-- "The voice agent is $99 a month for 150 connected calls" Context: Monthly allowance on top of any plan; 150 connected calls. Set up with Hemut. Enterprise is scoped. `voice-agent-tier-150`
-- "The voice agent is $249 a month for 400 connected calls" Context: Monthly allowance on top of any plan; 400 connected calls. `voice-agent-tier-400`
-- "The voice agent is $449 a month for 800 connected calls" Context: Monthly allowance on top of any plan; 800 connected calls. `voice-agent-tier-800`
-- "Email and voice agents from $99 a month" Context: 'from' must stay: $99 is the lowest tier of each agent. Added on top of any plan. `agents-from-99`
-- "Allowances reset every billing month and do not roll over, and we tell you before you hit the ceiling — the agent never stops mid-month" Context: Each agent is a monthly allowance bought on top of any plan, not a contract. `agent-allowance-terms`
+- "The email agent is included on Command Pro and Command All-in, using your plan's Hemi AI credits" Context: Not offered on Command. Only email sent to an outside address counts against the credits. `email-agent-price`
+- "The voice agent is $0.16 a minute of talk time on a connected call, plus a one-time $500 setup" Context: On any plan, billed monthly in arrears with no minimum. Ringing, voicemail and unanswered calls are free. The $500 must always travel with the per-minute price. Enterprise is scoped. `voice-agent-price`
 
 ## Products
 
@@ -63,11 +54,11 @@ Claims under "Approval required" need human sign-off before a post may use them.
 
 ## Features
 
-- "Switch on the email agent yourself in Settings" or "The voice agent is set up with us" `agent-setup`
-- "The email agent answers the email your office spends its morning on — load status, rate asks, document chases" Context: Paid add-on, from $99 a month. `email-agent-does`
-- "The voice agent makes and takes the calls that move a load — check calls, driver ETAs, customer updates" Context: Paid add-on, from $99 a month. Hemut has not verified a backhaul-calling equivalent (see pcs-backhaul-booster). `voice-agent-does`
-- "5 starter playbooks: late-delivery heads-up, revised ETA, overdue invoice chase, POD close-out, document expiring" Context: Command and Command Pro. Command All-in gets the full Playbooks library and builder instead. `starter-playbooks`
-- "The full Playbooks library and builder" Context: Command All-in only. `playbooks-full-library`
+- "The voice agent is set up with us" `agent-setup`
+- "The email agent answers the email your office spends its morning on: load status, rate asks, document chases" Context: Command Pro and Command All-in only (email-agent-price). `email-agent-does`
+- "The voice agent makes and takes the calls that move a load: check calls, driver ETAs, customer updates" Context: Paid add-on on any plan, priced per minute (voice-agent-price). It makes routine check calls; never say it calls for backhauls. `voice-agent-does`
+- "5 starter playbooks: late-delivery heads-up, revised ETA, overdue invoice chase, POD close-out, document expiring" Context: Command only. Command Pro and Command All-in get the full Playbooks library and builder instead. `starter-playbooks`
+- "The full Playbooks library and builder" Context: Command Pro and Command All-in. `playbooks-full-library`
 - "Usage analytics: how your team uses Command" Context: Lite on Command and Pro; Pro on All-in. `usage-analytics-tiers`
 - "Starter agents are included in every plan" or "Command All-in adds the full agent library and a builder: describe any job in a sentence and Hemi turns it into an agent" `starter-agents-every-plan`
 - "Rate confirmations become loads" or "Nobody retypes an email again" Context: Every plan. `hemi-desk-inbox-rate-cons`
@@ -75,29 +66,31 @@ Claims under "Approval required" need human sign-off before a post may use them.
 - "PODs chased until they are in" or "Expiring documents flagged before they lapse" Context: Every plan. `hemi-desk-pod-paperwork`
 - "Delivered loads become invoices" or "Factoring packets ready to send" Context: Every plan. `hemi-desk-billing`
 - "Overdue invoices chased" or "Short pays and deductions surfaced" Context: Every plan. `hemi-desk-payments-collections`
-- "Driver pay worked out from the loads run" or "IFTA quarters built from your miles and fuel" Context: Every plan. `hemi-desk-settlements-ifta`
+- "Driver pay worked out from the loads run" or "IFTA quarters built from your miles and fuel" or "Settlement statements ready to send" Context: Every plan. `hemi-desk-settlements-ifta`
 - "The right driver ranked for every load" or "Backhauls found before a truck sits" Context: Command Pro and up only. `hemi-desk-dispatch`
 - "Detention flagged while the truck waits" or "Time at the dock on record, ready to bill with the load" Context: Command All-in only. `hemi-desk-detention`
 - "Describe the job in a sentence and Hemi turns it into an agent" Context: Command All-in only. `hemi-desk-any-job`
-- "A rate confirmation that arrives by email is read and turned into an order, so the office reviews instead of retyping" Context: A load can also be keyed in by hand. `feature-rate-cons-from-email`
+- "Rate confirmations that arrive by email are read and turned into orders" Context: A load can also be keyed in by hand. `feature-rate-cons-from-email`
 - "One board for loads, drivers, movements, tractors and trailers" Context: Ranked driver assignment is Command Pro and up. `feature-dispatch-board`
-- "The dispatcher board shows a driver's hours of service at the moment you put a load on them" `feature-hos-at-assignment`
-- "On Command Pro, drivers are ranked for each load so the assignment starts from a short list" Context: Command Pro and up only. `feature-driver-ranking`
+- "On Command Pro, hours of service are in view before you assign a load" Context: Command Pro and up only (the Dispatch desk on /pricing). `feature-hos-at-assignment`
+- "On Command Pro, the right driver is ranked for every load" Context: Command Pro and up only (the Dispatch desk on /pricing). `feature-driver-ranking`
 - "Live truck positions and proactive ETAs" `feature-tracking`
-- "ELD positions feed a tracking page you can send a customer" Context: Every plan, per llms-full. Detailed shipper tracking links are a separate All-in feature (feature-detailed-shipper-tracking-links). `feature-customer-tracking-link`
-- "Detailed shipper tracking links on Command All-in" Context: Command All-in only, per the /pricing table. The basic customer tracking page is on every plan (feature-customer-tracking-link). `feature-detailed-shipper-tracking-links`
-- "Invoicing, factoring exports, driver settlements, QuickBooks sync and IFTA quarterly reports are part of Command, not separate purchases" `feature-back-office-in-plans`
+- "A tracking link a customer can open" Context: The basic link. Detailed shipper tracking links are a separate Command All-in feature (feature-detailed-shipper-tracking-links). `feature-customer-tracking-link`
+- "Detailed shipper tracking links on Command All-in" Context: Command All-in only, per the /pricing table. The basic customer tracking link is feature-customer-tracking-link. `feature-detailed-shipper-tracking-links`
+- "Invoices, driver settlements, QuickBooks sync and IFTA reports are part of the plans" `feature-back-office-in-plans`
 - "Driver credential and document expiry turns into a renewal task before it lapses" `feature-compliance-expiry`
-- "Command can run beside your legacy TMS first, so you don't have to replace it on day one" Context: Part of an Enterprise engagement. llms-full's 'common mistakes' line omits this qualifier; keep it. `feature-beside-legacy-tms`
-- "ELD, QuickBooks and McLeod integrations, plus factoring exports" Context: EDI connections are part of Enterprise only. `feature-integrations`
-- "Drivers get their loads and paperwork in the Hemut driver app" `feature-driver-app`
-- "Every customer is on the current version" `feature-one-current-version`
+- "Registrations, permits and driver files in one place" Context: Document storage, on every plan. `feature-document-storage`
+- "Truck positions from Samsara, Motive, Geotab and Omnitracs, EFS fuel card imports and QuickBooks" Context: EDI connections are part of Enterprise only. `feature-integrations`
 - "See what Hemut saves your fleet with the ROI calculator; every line shows its math" or "Results need no email" Context: Inputs: trucks, loads per truck per week, office staff cost per hour, plan, and whether the carrier factors. `feature-roi-calculator`
-- "All you need to start is your name, a work email and your USDOT number" or "We read your company from the FMCSA register, so there is almost nothing to type" Context: Self-serve signup at command.hemut.com/signup. `setup-signup-needs`
-- "Self-serve signup in about five minutes" Context: 'about' must stay; self-serve fleets only. `setup-signup-minutes`
-- "Most small fleets dispatch the same afternoon" or "You can be dispatching the same afternoon" Context: Hemut has not measured or published a median; never turn this into a number of hours. `setup-same-afternoon`
-- "Customers, lanes and past loads are found in your inbox, drivers come in from a spreadsheet, and your ELD connects so trucks appear on the map" Context: Anything the old system holds that is not in your inbox or a spreadsheet needs an export from that system. `setup-what-comes-across`
-- "For fleets of 31 trucks or more, a named Hemut team moves your data and EDI connections" Context: No fixed published timeline; it depends on your data and EDI partners. `setup-enterprise-team`
+- "All you need to start is your name, a work email and your USDOT or MC number" or "We read your company from the FMCSA register, so there is almost nothing to type" Context: Self-serve signup at command.hemut.com/signup. `setup-signup-needs`
+- "You can be dispatching the same afternoon" Context: Hemut has not measured or published a median; never turn this into a number of hours. `setup-same-afternoon`
+- "Connect your ELD and QuickBooks, and run real loads through the 14 day trial before deciding" Context: Anything held only in the old system needs an export from it. `setup-what-comes-across`
+- "For fleets of 31 trucks or more, a named Hemut team moves you off the TMS you run today" Context: Enterprise includes data migration and EDI connections. Command replaces the old TMS; it does not run beside it. No fixed published timeline. `setup-enterprise-team`
+- "Driver pay worked out from the loads run" `feature-driver-settlements-1`
+- "Settlement statements ready to send" `feature-driver-settlements-2`
+- "Connect your ELD and see every truck's Clean Truck Check deadline and whether it would pass, for free" `feature-clean-truck-check-1`
+- "We email you 90, 30 and 7 days before each deadline" `feature-clean-truck-check-2`
+- "One click books a certified Clean Truck Check tester" `feature-clean-truck-check-3`
 
 ## Metrics
 
@@ -117,6 +110,8 @@ Claims under "Approval required" need human sign-off before a post may use them.
 - "The IFTA return for April–June is due July 31, or the next business day when that falls on a weekend or holiday" or "Q2 IFTA returns are due July 31, or the next business day when that falls on a weekend or holiday" Context: Standard due date; the base jurisdiction confirms the applicable date and any special relief. `ifta-q2-due`
 - "The IFTA return for July–September is due October 31, or the next business day when that falls on a weekend or holiday" or "Q3 IFTA returns are due October 31, or the next business day when that falls on a weekend or holiday" Context: Standard due date; the base jurisdiction confirms the applicable date and any special relief. `ifta-q3-due`
 - "The IFTA return for October–December is due January 31, or the next business day when that falls on a weekend or holiday" or "Q4 IFTA returns are due January 31, or the next business day when that falls on a weekend or holiday" Context: Standard due date; the base jurisdiction confirms the applicable date and any special relief. `ifta-q4-due`
+- "Form 2290 is due by the last day of the month after a truck is first used on public highways, or the next business day when that falls on a weekend or holiday" or "For trucks first used in July, Form 2290 is due August 31, or the next business day when that falls on a weekend or holiday" Context: Heavy highway vehicles with a taxable gross weight of 55,000 pounds or more; the tax period runs July 1 to June 30. Hemut does not file Form 2290 or pay the tax: never say or imply it does. `form-2290-due`
+- "Form 1099-NEC is due to the IRS by January 31, or the next business day when that falls on a weekend or holiday" Context: The IRS filing date for nonemployee pay, such as owner-operators paid as contractors. The date for giving recipients their copy was not checked. Hemut does not produce or file 1099s: never say or imply it does. `form-1099-nec-due`
 
 ## Company and customers
 
@@ -148,29 +143,21 @@ Claims under "Approval required" need human sign-off before a post may use them.
 - "McLeod lists 140+ certified partners on its homepage" Context: Per McLeod's homepage. Conflicts with mcleod-integration-partners-fleetowner. `mcleod-certified-partners`
 - "About nine of McLeod's roughly 70 integration partners are AI providers, per FleetOwner" Context: Per FleetOwner, September 23, 2025. Conflicts with mcleod-certified-partners. `mcleod-integration-partners-fleetowner`
 - "McLeod has RespondAI, its own inbox tool, and certifies outside AI order creation providers including Vooma, Everest and Drumkit" Context: RespondAI per FleetOwner (September 2025); providers per IT Supply Chain (November 25, 2024). `mcleod-ai`
-- "McLeod is the deeper, longer-established system for large carriers and brokers, sold by demo and quote" `mcleod-products-and-fit`
 - "PCS states its carrier product is for 50 to 1,000 trucks" Context: Per PCS's carrier page. `pcs-fleet-size`
 - "PCS says most carriers are up and running between 30 and 90 days after the contract is signed" Context: Per PCS's FAQ. `pcs-go-live`
 - "PCS does not publish prices and lists no free trial on the pages we reviewed" `pcs-pricing-and-trial`
 - "PCS's Cortex AI recommends drivers using 36+ data points" Context: Cortex also ranks load opportunities and offers natural language search. Hemut ranks drivers on Pro but PCS describes more ranking inputs. `pcs-cortex-ai`
-- "PCS's Backhaul Booster uses AI voice agents to call for backhauls" Context: Hemut has not verified a backhaul-calling equivalent. `pcs-backhaul-booster`
-- "PCS offers PCS Mobile, described as free for drivers, and an accounting module for AR/AP, payroll and settlements" `pcs-mobile-and-accounting`
 - "Trimble TMW does not publish prices and lists no free trial on the pages we reviewed" `tmw-pricing-and-trial`
-- "Trimble's browser and agent updates need TMW.Suite v2024.5, TruckMate v26.3 or Innovative v2025.3 or later" Context: Per FreightWaves, September 28, 2026. `tmw-version-requirements`
-- "Trimble's Arc Agent includes 10 agent hours a month in its single tier" `tmw-arc-agent-hours`
 - "Trimble announced its Order Intake Agent on November 17, 2025 as a pre-release trial for TMW.Suite" Context: Hemut could not confirm general availability. `tmw-order-intake-agent`
 - "TMW.Suite is an enterprise platform with the Trimble ecosystem behind it" Context: Per FreightWaves (September 28, 2026), Trimble is adding browser views, APIs and an MCP layer to systems customers already run. `tmw-ecosystem-and-fit`
 - "Alvys charges per load, quoted on your volume, and does not publish dollar rates for its three plans" `alvys-billing`
 - "Alvys lists a 14 day free trial on its Foundations plan" Context: Foundations plan only. `alvys-trial`
 - "Alvys says go-live takes under 2 to 4 weeks, depending on plan and complexity" `alvys-go-live`
-- "Alvys states there is no lock-in, no setup fee and onboarding at no extra cost" `alvys-onboarding`
 - "Alvys lists 120+ integrations at no extra cost" `alvys-integrations`
 - "Alvys includes 2 EDI partners on Growth and 5 on Scale" `alvys-edi-partners`
 - "Alvys offers AI load creation on Foundations and its Foundry agentic platform; Insights AI is an add-on" `alvys-ai`
-- "Alvys says it is trusted by 3000+ MCs, a vendor claim" Context: Vendor claim Hemut could not verify independently; 'vendor claim' must stay. `alvys-customers`
 - "LoadStop lists 'Tailored Pricing' with a one-time setup charge and no dollar amounts" `loadstop-pricing`
 - "LoadStop's tiers are Silver 5 to 25 trucks, Gold 26 to 100, Platinum 101 to 200, Enterprise 200+" `loadstop-tiers`
-- "LoadStop lists 120+ integrations and native EDI on every plan" `loadstop-integrations-edi`
+- "LoadStop lists native EDI on every plan" `loadstop-integrations-edi`
 - "LoadStop lists a 99.9% uptime SLA on every plan" `loadstop-uptime-sla`
 - "LoadStop sells a separate AI Toolkit" `loadstop-ai-toolkit`
-- "LoadStop says it is trusted by 500+ fleets and brokers, a vendor claim" Context: Vendor claim; 'vendor claim' must stay. `loadstop-customers`

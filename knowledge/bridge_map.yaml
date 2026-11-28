@@ -66,10 +66,24 @@
   audiences: [dispatcher]
 - tag: winter-weather
   pain: Replanning loads after a weather delay without running drivers out of hours
-  hemut_feature: Hours of service shown on the dispatch board when a load is assigned
+  hemut_feature: On Command Pro, hours of service in view before a load is assigned
   claim_ids: [feature-hos-at-assignment, feature-dispatch-board]
   feature: dispatch-board-hos
   audiences: [dispatcher]
+
+- tag: form-2290
+  pain: The heavy vehicle use tax comes due and the proof of payment is buried in someone's inbox
+  hemut_feature: Registrations, permits and driver files kept in one place, flagged before they lapse
+  claim_ids: [feature-document-storage, hemi-desk-pod-paperwork, form-2290-due]
+  feature: expiring-documents
+  audiences: [back-office, fleet-owner]
+
+- tag: form-1099-nec
+  pain: Year-end contractor tax forms mean digging back through every driver's pay by hand
+  hemut_feature: Driver pay worked out from the loads run, with settlement statements ready to send
+  claim_ids: [feature-driver-settlements-1, feature-driver-settlements-2, form-1099-nec-due]
+  feature: driver-settlements
+  audiences: [back-office, fleet-owner]
 
 # Hurricane season shares the winter-weather angles and claims.
 - tag: hurricane-season
@@ -80,7 +94,7 @@
   audiences: [dispatcher]
 - tag: hurricane-season
   pain: Replanning loads after a storm delay without running drivers out of hours
-  hemut_feature: Hours of service shown on the dispatch board when a load is assigned
+  hemut_feature: On Command Pro, hours of service in view before a load is assigned
   claim_ids: [feature-hos-at-assignment, feature-dispatch-board]
   feature: dispatch-board-hos
   audiences: [dispatcher]
@@ -101,8 +115,8 @@
   audiences: [back-office, dispatcher, fleet-owner]
 - tag: evergreen-switching
   pain: Switching TMS sounds like months of setup and a risky cutover
-  hemut_feature: Self-serve setup, dispatching the same afternoon, able to run beside the old TMS
-  claim_ids: [setup-same-afternoon, setup-what-comes-across, feature-beside-legacy-tms]
+  hemut_feature: Self-serve setup, dispatching the same afternoon, with real loads run through the trial
+  claim_ids: [setup-same-afternoon, setup-what-comes-across, trial-no-card]
   feature: self-serve-setup
   audiences: [fleet-owner]
 
@@ -150,3 +164,29 @@
   claim_ids: [hemi-desk-dispatch]
   feature: backhauls
   audiences: [dispatcher, fleet-owner]
+
+- tag: evergreen-driver-settlements
+  pain: Working out each driver's pay by hand from the loads they ran
+  hemut_feature: Driver pay worked out from the loads run, with settlement statements
+    ready to send
+  claim_ids:
+  - feature-driver-settlements-1
+  - feature-driver-settlements-2
+  feature: driver-settlements
+  audiences:
+  - back-office
+  - fleet-owner
+
+- tag: evergreen-clean-truck-check
+  pain: California emissions testing deadlines sneak up on trucks that run in the
+    state
+  hemut_feature: Every truck's Clean Truck Check deadline and pass or fail warning,
+    from the ELD, free
+  claim_ids:
+  - feature-clean-truck-check-1
+  - feature-clean-truck-check-2
+  - feature-clean-truck-check-3
+  feature: clean-truck-check
+  audiences:
+  - fleet-owner
+  - back-office
