@@ -16,6 +16,12 @@ def shots_dir(monkeypatch, tmp_path_factory):
     return folder
 
 
+@pytest.fixture(autouse=True)
+def several_angles(monkeypatch):
+    # Production drafts one angle; tests use three so parallel drafts and partial failures stay covered
+    monkeypatch.setattr(generate, "N_ANGLES", 3)
+
+
 @pytest.fixture
 def pool(shots_dir):
     for name in ("01b-overview-kpi-cards-closeup.png", "08b-billing-blockers-closeup.png", "07-fleet-command-center.png"):  # the last is not in RANDOM_SCREENSHOTS

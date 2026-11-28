@@ -9,8 +9,10 @@ import yaml
 import pytest
 
 import generate
-from generate import N_ANGLES, Refused, run_brief, usage_total
+from generate import Refused, run_brief, usage_total
 from schemas import Brief, CallUsage, RunResult
+
+N_ANGLES = 3  # the tests run several angles to cover parallel drafts (conftest sets generate.N_ANGLES)
 
 GOLDEN = Path(__file__).parent / "golden"
 
@@ -88,6 +90,13 @@ def run(client, tmp_path, brief=BRIEF):
     events = []
     result = run_brief(brief, client=client, out_root=tmp_path, on_event=lambda name, payload: events.append(name))
     return result, events
+
+
+def test_extra_angles_from_the_model_are_not_drafted(tmp_path, monkeypatch):
+    monkeypatch.setattr(generate, "N_ANGLES", 1)  # production setting; the fake still returns three angles
+    client = FakeClient(ANGLES, GOOD)
+    result, _ = run(client, tmp_path)
+    assert result.status == "ok" and len(result.angles) == 1 and len(client.calls) == 2  # angles call + one draft
 
 
 def test_good_first_try(tmp_path):

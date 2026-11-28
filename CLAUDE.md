@@ -52,7 +52,7 @@ assets/          local only, gitignored; brand files downloaded from hemut.com. 
 - Keep it boring: no vector DB, no agent framework.
 - One Streamlit app (app.py) as a thin shell. It only calls functions in generate.py, modes/, planner.py, and knowledge/. No business logic, validation, or prompt text in app.py. Local only, no auth, never posts.
 - Fact sheet goes into the system prompt whole (prompt caching). No retrieval for facts.
-- Every run writes `meta.json`: mode, brief origin, wall-clock `duration_s` of the whole run, prompt versions, knowledge checked-dates, model, temperature or effort, validator results, and token usage and `duration_s` per API call with a run total (incl. `call_seconds`, which exceeds the wall time because drafts run in parallel) and $ estimate (prices in generate.PRICES).
+- Every run writes `meta.json`: mode, brief origin, wall-clock `duration_s` of the whole run, prompt versions, knowledge checked-dates, model, temperature or effort, validator results, and token usage and `duration_s` per API call with a run total (incl. `call_seconds`, which can exceed the wall time when several drafts run in parallel) and $ estimate (prices in generate.PRICES).
 - Schemas are the contract between modules. Don't change them without updating tests.
 
 ## Testing

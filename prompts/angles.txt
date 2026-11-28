@@ -1,4 +1,4 @@
-Propose {n} distinct angles for the brief below. Each angle is a different way into the same pain, so the drafts written from them do not read alike.
+Propose exactly {n} angle(s) for the brief below. With more than one, each is a different way into the same pain, so the drafts written from them do not read alike.
 
 For each angle give:
 - hook: the opening line, written for the reader below. No numbers.

@@ -28,7 +28,7 @@ from validate import needs_approval, parse_post, validate
 
 MODEL = "claude-opus-5-5"  # no server-side fallback, so this is always the model that answered
 EFFORT = "medium"  # Opus 5.5 rejects temperature; effort is the only sampling-side control
-N_ANGLES = 3
+N_ANGLES = 1  # one draft per brief (2026-11-28): reviewers post one ad, so more were mostly cost
 DRAFT_WORKERS = N_ANGLES  # one thread per angle's draft chain
 MAX_RETRIES = 2
 PROMPTS = ROOT / "prompts"
@@ -101,7 +101,7 @@ def _generate(brief, result, claims, voice, client, on_event) -> None:
     persona = render_persona(audience)
     reply = ask(client, system, [_user(load_prompt("angles.txt", n=str(N_ANGLES), persona=persona, brief=brief_json))], _Angles,
                 step="angles", usage=result.usage)
-    result.angles = _Angles.model_validate_json(reply).angles
+    result.angles = _Angles.model_validate_json(reply).angles[:N_ANGLES]  # the count is only asked for, so cap it: each angle is a paid draft
     on_event("angles", {"angles": [a.model_dump() for a in result.angles]})
 
     # The angles call above runs alone first; then one thread per angle runs its draft chain (with retries).

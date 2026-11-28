@@ -46,7 +46,10 @@ banned_words:
   - the only platform
   - lowest price
   - cheapest
-  # False offer terms: there is no free tier, and agents have monthly allowances
+  # Offer terms that would be false in free text (FTC "Free" guide: "free" must be true and keep its conditions).
+  # Command has no free tier (no-free-tier). The one free offer, the Hemut app for owner-operators with 1 to 3
+  # trucks, reaches copy only through its own wording (owner-operator-app-free), which none of these match.
+  # The trial has no load limit, but "unlimited" is still not a published term.
   - free forever
   - free plan
   - free account

@@ -17,7 +17,7 @@ from modes.scheduled import run_week
 from planner import plan_week
 from schemas import RunResult
 
-load_dotenv()
+load_dotenv(override=True)  # every rerun re-reads .env, so a replaced API key works without restarting the app
 st.set_page_config(page_title="Hemut content pipeline", layout="wide")
 st.title("Hemut content pipeline")
 st.caption("Drafts for human review only. Nothing is posted.")
