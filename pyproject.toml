@@ -13,7 +13,6 @@ dependencies = [
     "python-dotenv",
     "anthropic",
     "pillow",
-    "streamlit",
     "fastapi",
     "python-multipart",
     "uvicorn",

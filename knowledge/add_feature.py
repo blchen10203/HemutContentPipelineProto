@@ -150,7 +150,8 @@ def add_feature(f: NewFeature, *, root: Path = ROOT, today: datetime.date | None
 
     names = ("claims", "features", "bridge_map", "screenshot_captions")
     files = {k / f"{n}.yaml": None for n in names} | {k / "fact_sheet.md": None}
-    # shortcut: no lock, the app is local and single-user; two saves at once could interleave. Add a file lock if it is ever shared.
+    # No lock: on the site each save runs in its own temp copy and lands as one commit that only fast-forwards main
+    # (server/github.commit_files), so two saves at once cannot interleave. A local run writes the working tree directly.
     try:
         files = {p: p.read_bytes() for p in files}
         if shot_name:
