@@ -84,9 +84,13 @@ def draft(req: DraftRequest):
         return JSONResponse({"error": f"{type(e).__name__}: {e}"}, status_code=502)
     finally:
         if storage.blob_enabled():
-            for run_dir in out_root.iterdir():
-                storage.upload_run(run_dir)
-            shutil.rmtree(out_root, ignore_errors=True)
+            try:  # the archive must never cost the person the drafts they already paid for
+                for run_dir in out_root.iterdir():
+                    storage.upload_run(run_dir)
+            except Exception as e:
+                print(f"run archive upload failed: {type(e).__name__}: {e}", file=sys.stderr)
+            finally:
+                shutil.rmtree(out_root, ignore_errors=True)
 
 
 @gated.get("/api/image")
@@ -143,15 +147,17 @@ def feature(name: str = Form(""), does: str = Form(""), url: str = Form(""), wor
             _, changed = add_feature(f)
             return {"message": "Live: the next Mode B week can use it. Commit these files: "
                                + ", ".join(p.as_posix() for p in changed)}
-        return {"message": SAVED} if _save_to_main(f) else _error(409, "Someone else saved at the same moment. Try again.")
+        saved = _save_to_main(f)
+        return {"message": saved} if saved else _error(409, "Someone else saved at the same moment. Try again.")
     except ValueError as e:
         return _error(400, str(e))
     except httpx.HTTPError as e:
         return _error(502, f"Could not save to GitHub: {e}")
 
 
-def _save_to_main(f: NewFeature) -> bool:
-    """add_feature() on a temp copy of knowledge/ at main's head, then one commit. False if main moved twice."""
+def _save_to_main(f: NewFeature) -> str | None:
+    """add_feature() on a temp copy of knowledge/ at main's head, then one commit. Returns the message for the
+    person, or None if main moved twice."""
     shot = f"{f.id}.{f.screenshot_ext}" if f.screenshot else None
     for _ in range(2):  # main moved under us: start again from the new head, once
         head = github.head_sha()
@@ -167,9 +173,13 @@ def _save_to_main(f: NewFeature) -> bool:
             except github.MainMoved:
                 continue
             if shot:  # only after the commit, so a failed save leaves no orphan screenshot
-                storage.put(f"screenshots/{shot}", (root / "assets" / "screenshots" / shot).read_bytes())
-            return True
-    return False
+                try:
+                    storage.put(f"screenshots/{shot}", (root / "assets" / "screenshots" / shot).read_bytes())
+                except Exception as e:  # the feature is on main already: say so, or a retry would look like a duplicate
+                    return (f"Saved, but the screenshot {shot} did not upload ({e}). "
+                            "The feature works without it; add the image by hand later.")
+            return SAVED
+    return None
 
 
 app.include_router(gated)  # last, after every gated route is declared

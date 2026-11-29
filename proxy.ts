@@ -11,7 +11,9 @@ async function gateToken(phrase: string): Promise<string> {
 
 export async function proxy(request: NextRequest) {
   const phrase = process.env.APP_PASSWORD;
-  if (!phrase && !process.env.VERCEL) return NextResponse.next(); // local runs without a phrase: gate off
+  // Same set as server/auth.py HOSTED: one missing variable must not open the site.
+  const hosted = ["VERCEL", "VERCEL_ENV", "VERCEL_URL", "VERCEL_REGION", "AWS_LAMBDA_FUNCTION_NAME"].some((k) => process.env[k]);
+  if (!phrase && !hosted) return NextResponse.next(); // local runs without a phrase: gate off
   // On Vercel without a phrase, no cookie can match, so every page goes to /login (and the API answers 503).
   const cookie = request.cookies.get("hemut_gate")?.value;
   if (phrase && cookie === (await gateToken(phrase))) return NextResponse.next();

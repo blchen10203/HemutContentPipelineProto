@@ -1,0 +1,11 @@
+# A 'vercel deploy' from this folder must never upload these (Git deploys never see them: they are untracked).
+.env
+.env.*
+!.env.example
+research/
+assets/
+out/
+.venv/
+brag-output*/
+hemut_overview.md
+.superpowers/

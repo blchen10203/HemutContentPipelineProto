@@ -1,6 +1,8 @@
-"""Private Vercel Blob: run records under runs/, screenshots under screenshots/. Off (no-ops) without BLOB_READ_WRITE_TOKEN."""
+"""Private Vercel Blob: run records under runs/, screenshots under screenshots/. Off (no-ops) without BLOB_READ_WRITE_TOKEN.
+asyncio.run per call is safe only because every caller is a sync route (worker thread, no running loop): keep routes `def`."""
 import asyncio
 import os
+import threading
 from pathlib import Path
 
 from vercel import blob
@@ -32,13 +34,22 @@ def _download_all(prefix: str) -> dict[str, bytes]:
     return asyncio.run(go())
 
 
+_sync_lock = threading.Lock()
+SYNCED = ".synced"  # written last, so a half-finished download is retried, never trusted
+
+
 def sync_screenshots(dest: Path) -> None:
-    """Fill dest from Blob screenshots/ once per warm instance (dest is /tmp/screenshots on Vercel)."""
-    if not blob_enabled() or (dest.is_dir() and any(dest.iterdir())):
+    """Fill dest from Blob screenshots/ once per warm instance (dest is /tmp/screenshots on Vercel).
+    Concurrent callers wait for the whole set instead of picking from a partial folder."""
+    if not blob_enabled():
         return
-    dest.mkdir(parents=True, exist_ok=True)
-    for pathname, body in _download_all("screenshots/").items():
-        (dest / Path(pathname).name).write_bytes(body)
+    with _sync_lock:
+        if (dest / SYNCED).is_file():
+            return
+        dest.mkdir(parents=True, exist_ok=True)
+        for pathname, body in _download_all("screenshots/").items():
+            (dest / Path(pathname).name).write_bytes(body)
+        (dest / SYNCED).touch()
 
 
 def screenshot_exists(name: str) -> bool:

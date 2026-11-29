@@ -14,10 +14,18 @@ def gate_token(phrase: str) -> str:
     return hmac.new(phrase.encode(), b"hemut-content-gate", hashlib.sha256).hexdigest()
 
 
+# Any of these means the code runs hosted; checked as a set so one missing variable cannot open the site.
+HOSTED = ("VERCEL", "VERCEL_ENV", "VERCEL_URL", "VERCEL_REGION", "AWS_LAMBDA_FUNCTION_NAME")
+
+
+def hosted() -> bool:
+    return any(os.environ.get(k) for k in HOSTED)
+
+
 def phrase() -> str | None:
-    """The phrase, or None when the gate is off (local runs only). Raises 503 on Vercel without one."""
+    """The phrase, or None when the gate is off (local runs only). Raises 503 when hosted without one."""
     p = os.environ.get("APP_PASSWORD")
-    if not p and os.environ.get("VERCEL"):
+    if not p and hosted():
         raise HTTPException(503, "APP_PASSWORD is not set")
     return p or None
 

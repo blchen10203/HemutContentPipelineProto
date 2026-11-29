@@ -6,7 +6,8 @@ from api.index import app
 from knowledge.loader import load_claims
 from server.auth import COOKIE, gate_token
 
-ENV = ("APP_PASSWORD", "VERCEL", "GITHUB_TOKEN", "BLOB_READ_WRITE_TOKEN", "SHOW_API_USE")
+ENV = ("APP_PASSWORD", "VERCEL", "VERCEL_ENV", "VERCEL_URL", "VERCEL_REGION", "AWS_LAMBDA_FUNCTION_NAME",
+       "GITHUB_TOKEN", "BLOB_READ_WRITE_TOKEN", "SHOW_API_USE")
 
 
 @pytest.fixture(autouse=True)
@@ -154,6 +155,30 @@ def test_ad_image_is_a_file_name(client, drafted, tmp_path):
     assert ad["image"] == "01b-overview-kpi-cards-closeup.png" and ad["caption"] == "Cards at a glance."
 
 
+def test_archive_failure_still_returns_the_drafts(client, drafted, monkeypatch):
+    monkeypatch.setenv("BLOB_READ_WRITE_TOKEN", "test")
+    monkeypatch.setattr(server.storage, "sync_screenshots", lambda dest: None)
+    roots = []
+
+    def run_brief(brief, *, out_root):
+        roots.append(out_root)
+        (out_root / "20261129-run").mkdir()
+        return canned(brief)
+
+    def upload_run(run_dir):
+        raise RuntimeError("Blob rate limited")
+    monkeypatch.setattr(api.index, "run_brief", run_brief)
+    monkeypatch.setattr(server.storage, "upload_run", upload_run)
+    r = client.post("/api/draft", json={"week": IFTA_WEEK.isoformat(), "index": 0})
+    assert r.status_code == 200 and len(r.json()["ads"]) == 1
+    assert not roots[0].exists()  # the temp folder is still removed
+
+
+def test_hosted_without_phrase_locks_even_without_VERCEL(client, monkeypatch):
+    monkeypatch.setenv("VERCEL_REGION", "iad1")  # if Vercel's system env vars are not exposed, VERCEL may be missing
+    assert client.get("/api/health").status_code == 503
+
+
 def test_run_uploaded_even_on_error(client, monkeypatch):
     uploaded = []
 
@@ -194,11 +219,49 @@ def test_screenshot_exists_locally(shots_dir):
     assert server.storage.screenshot_exists("board-a.png") and not server.storage.screenshot_exists("nope.png")
 
 
-def test_sync_screenshots_skips_when_folder_has_files(monkeypatch, tmp_path):
-    (tmp_path / "x.png").write_bytes(TINY_PNG)
+def test_sync_screenshots_runs_once(monkeypatch, tmp_path):
+    calls = []
     monkeypatch.setenv("BLOB_READ_WRITE_TOKEN", "test")
-    monkeypatch.setattr(server.storage, "_download_all", lambda prefix: pytest.fail("should not list Blob"))
+    monkeypatch.setattr(server.storage, "_download_all", lambda prefix: calls.append(1) or {"screenshots/a.png": TINY_PNG})
     server.storage.sync_screenshots(tmp_path)
+    server.storage.sync_screenshots(tmp_path)
+    assert calls == [1]
+
+
+def test_sync_screenshots_retries_after_a_failed_download(monkeypatch, tmp_path):
+    monkeypatch.setenv("BLOB_READ_WRITE_TOKEN", "test")
+
+    def half(prefix):
+        (tmp_path / "a.png").write_bytes(TINY_PNG)  # as if one file landed before the failure
+        raise RuntimeError("Blob down")
+    monkeypatch.setattr(server.storage, "_download_all", half)
+    with pytest.raises(RuntimeError):
+        server.storage.sync_screenshots(tmp_path)
+    monkeypatch.setattr(server.storage, "_download_all", lambda prefix: {"screenshots/b.png": TINY_PNG})
+    server.storage.sync_screenshots(tmp_path)
+    assert (tmp_path / "b.png").is_file()
+
+
+def test_sync_screenshots_concurrent_callers_wait_for_the_whole_set(monkeypatch, tmp_path):
+    import threading
+    import time
+    monkeypatch.setenv("BLOB_READ_WRITE_TOKEN", "test")
+
+    def slow(prefix):
+        time.sleep(0.3)
+        return {"screenshots/a.png": TINY_PNG, "screenshots/b.png": TINY_PNG}
+    monkeypatch.setattr(server.storage, "_download_all", slow)
+    seen = []
+
+    def call():
+        server.storage.sync_screenshots(tmp_path)
+        seen.append(sorted(p.name for p in tmp_path.glob("*.png")))
+    threads = [threading.Thread(target=call) for _ in range(4)]
+    for th in threads:
+        th.start()
+    for th in threads:
+        th.join()
+    assert seen == [["a.png", "b.png"]] * 4
 
 
 def test_sync_screenshots_downloads_into_empty_folder(monkeypatch, tmp_path):
@@ -295,6 +358,16 @@ def test_commit_failure_uploads_no_screenshot(client, hosted):
     hosted["commit_error"] = httpx.HTTPError("GitHub down")
     r = client.post("/api/feature", data=FORM | {"caption": "Agents place calls for you"}, files=SHOT)
     assert r.status_code == 502 and "GitHub down" in r.json()["error"] and not hosted["uploads"]
+
+
+def test_screenshot_upload_failure_after_commit_says_saved(client, hosted, monkeypatch):
+    def put(pathname, body):
+        raise RuntimeError("Blob down")
+    monkeypatch.setattr(server.storage, "put", put)
+    r = client.post("/api/feature", data=FORM | {"caption": "Agents place calls for you"}, files=SHOT)
+    assert r.status_code == 200 and len(hosted["commits"]) == 1
+    assert r.json()["message"] == ("Saved, but the screenshot voice-agents-for-check-calls.png did not upload (Blob down). "
+                                   "The feature works without it; add the image by hand later.")
 
 
 def test_duplicate_screenshot_rejected(client, hosted, monkeypatch):
