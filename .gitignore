@@ -7,3 +7,7 @@ __pycache__/
 .vscode/
 research/
 assets/
+node_modules/
+.next/
+.vercel/
+next-env.d.ts
