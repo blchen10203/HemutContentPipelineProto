@@ -8,24 +8,33 @@ sys.path.insert(0, str(ROOT))  # the pipeline modules live at the repo root
 
 from dotenv import load_dotenv  # noqa: E402
 import datetime  # noqa: E402
+import os  # noqa: E402
 import hmac  # noqa: E402
 import mimetypes  # noqa: E402
 import shutil  # noqa: E402
 import tempfile  # noqa: E402
+from zoneinfo import ZoneInfo  # noqa: E402
 
-from fastapi import APIRouter, Depends, FastAPI, HTTPException, Response  # noqa: E402
+import httpx  # noqa: E402
+
+from fastapi import APIRouter, Depends, FastAPI, File, Form, HTTPException, Response, UploadFile  # noqa: E402
 from fastapi.responses import JSONResponse  # noqa: E402
-from pydantic import BaseModel  # noqa: E402
+from pydantic import BaseModel, ValidationError  # noqa: E402
 
-from knowledge.loader import load_claims  # noqa: E402
+from knowledge.add_feature import NewFeature, add_feature  # noqa: E402
+from knowledge.loader import load_audiences, load_claims, load_features, load_seasons  # noqa: E402
 import generate  # noqa: E402
 from generate import run_brief  # noqa: E402
 from planner import plan_week  # noqa: E402
-from server import storage  # noqa: E402
+from server import github, storage  # noqa: E402
 from server.auth import COOKIE, MAX_AGE, gate_token, phrase, require_gate  # noqa: E402
 from server.present import plan_view, result_view  # noqa: E402
 
 load_dotenv()  # local runs; on Vercel the env vars are set in the project
+HEMUT_TZ = "America/Los_Angeles"  # dates for snapshots and checked: the operator's zone, not the server's UTC
+MAX_SHOT = 4 * 1024 * 1024  # under Vercel's ~4.5 MB request-body limit
+SAVED = "Saved. It will be usable in about a minute, once the site redeploys."
+
 app = FastAPI()
 gated = APIRouter(dependencies=[Depends(require_gate)])  # every route but /api/login
 
@@ -90,6 +99,77 @@ def image(name: str) -> Response:
         raise HTTPException(404, "no such screenshot")
     return Response(path.read_bytes(), media_type=mimetypes.guess_type(name)[0] or "application/octet-stream",
                     headers={"Cache-Control": "private, max-age=3600", "X-Content-Type-Options": "nosniff"})
+
+
+@gated.get("/api/knowledge")
+def knowledge_tables() -> dict:
+    storage.sync_screenshots(generate.SCREENSHOTS)
+    return {
+        "seasons": [{"id": s.id, "window": f"{s.start} to {s.end}", "lead days": s.lead_days,
+                     "verified": s.verified_by or "UNVERIFIED", "source": s.source_url} for s in load_seasons()],
+        "features": [{"id": f.id, "label": f.label, "claims": ", ".join(f.claim_ids),
+                      "screenshots": f"{sum((generate.SCREENSHOTS / x.file).exists() for x in f.screenshots)} of {len(f.screenshots)}"}
+                     for f in load_features().values()],
+        "claims": [{"id": c.id, "type": c.type, "approval": "needs approval" if c.requires_approval else "",
+                    "wording": " | ".join(c.phrasings) or "(record only)", "checked": str(c.checked), "source": c.source_url}
+                   for c in load_claims().values()],
+        "audiences": [{"id": a.id, "label": a.label} for a in load_audiences().values()],
+    }
+
+
+def hemut_today(now: datetime.datetime | None = None) -> datetime.date:
+    return (now or datetime.datetime.now(datetime.timezone.utc)).astimezone(ZoneInfo(HEMUT_TZ)).date()
+
+
+def _error(status: int, message: str) -> JSONResponse:
+    return JSONResponse({"error": message}, status_code=status)
+
+
+@gated.post("/api/feature")
+def feature(name: str = Form(""), does: str = Form(""), url: str = Form(""), wordings: list[str] = Form([]),
+            verified_by: str = Form(""), pain: str = Form(""), audiences: list[str] = Form([]), caption: str = Form(""),
+            screenshot: UploadFile | None = File(None)):
+    shot = screenshot.file.read() if screenshot and screenshot.filename else None
+    if shot and len(shot) > MAX_SHOT:
+        return _error(413, "screenshot: keep it under 4 MB")
+    try:
+        f = NewFeature(name=name, does=does, url=url, wordings=wordings, verified_by=verified_by, pain=pain,
+                       audiences=audiences, screenshot=shot, caption=caption or None,
+                       screenshot_ext=screenshot.filename.rsplit(".", 1)[-1].lower() if shot else None)
+    except ValidationError as e:
+        return _error(400, e.errors()[0]["msg"])
+    try:
+        if not os.environ.get("GITHUB_TOKEN"):  # local: the working tree, as the Streamlit form did
+            _, changed = add_feature(f)
+            return {"message": "Live: the next Mode B week can use it. Commit these files: "
+                               + ", ".join(p.as_posix() for p in changed)}
+        return {"message": SAVED} if _save_to_main(f) else _error(409, "Someone else saved at the same moment. Try again.")
+    except ValueError as e:
+        return _error(400, str(e))
+    except httpx.HTTPError as e:
+        return _error(502, f"Could not save to GitHub: {e}")
+
+
+def _save_to_main(f: NewFeature) -> bool:
+    """add_feature() on a temp copy of knowledge/ at main's head, then one commit. False if main moved twice."""
+    shot = f"{f.id}.{f.screenshot_ext}" if f.screenshot else None
+    for _ in range(2):  # main moved under us: start again from the new head, once
+        head = github.head_sha()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            github.fetch_knowledge(head, root)
+            if shot and storage.screenshot_exists(shot):
+                raise ValueError(f"screenshot: {shot} already exists")
+            fid, changed = add_feature(f, root=root, today=hemut_today())
+            try:
+                github.commit_files({p.as_posix(): (root / p).read_bytes() for p in changed},
+                                    f"Add feature {fid} (verified by {f.verified_by})", parent=head)
+            except github.MainMoved:
+                continue
+            if shot:  # only after the commit, so a failed save leaves no orphan screenshot
+                storage.put(f"screenshots/{shot}", (root / "assets" / "screenshots" / shot).read_bytes())
+            return True
+    return False
 
 
 app.include_router(gated)  # last, after every gated route is declared

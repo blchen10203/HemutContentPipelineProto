@@ -206,3 +206,127 @@ def test_sync_screenshots_downloads_into_empty_folder(monkeypatch, tmp_path):
     monkeypatch.setattr(server.storage, "_download_all", lambda prefix: {"screenshots/a.png": TINY_PNG})
     server.storage.sync_screenshots(tmp_path / "shots")
     assert (tmp_path / "shots" / "a.png").read_bytes() == TINY_PNG
+
+
+# ---------------------------------------------------------------- knowledge and Add feature
+
+import shutil  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+import httpx  # noqa: E402
+
+import knowledge.add_feature  # noqa: E402
+import server.github  # noqa: E402
+from knowledge.loader import ROOT  # noqa: E402
+
+FORM = {"name": "Voice agents for check calls", "does": "Phone agents that place driver check calls",
+        "url": "https://hemut.com/voice-agents", "wordings": ["Hemi places the driver check calls for you", "", ""],
+        "verified_by": "Jane Doe (Product Manager)", "pain": "Dispatchers lose hours chasing drivers for check calls",
+        "audiences": ["dispatcher"]}
+SHOT = {"screenshot": ("calls.png", TINY_PNG, "image/png")}
+
+
+@pytest.fixture
+def hosted(monkeypatch):
+    """GITHUB_TOKEN set; GitHub, Blob and the hemut.com snapshot faked. Records what was committed and uploaded."""
+    rec = {"commits": [], "fetches": 0, "uploads": [], "moved": 0, "commit_error": None}
+    monkeypatch.setenv("GITHUB_TOKEN", "test")
+    monkeypatch.setattr(server.github, "head_sha", lambda: "abc123")
+
+    def fetch_knowledge(sha, dest):
+        rec["fetches"] += 1
+        shutil.copytree(ROOT / "knowledge", dest / "knowledge")
+
+    def commit_files(files, message, parent):
+        if rec["moved"]:
+            rec["moved"] -= 1
+            raise server.github.MainMoved()
+        if rec["commit_error"]:
+            raise rec["commit_error"]
+        rec["commits"].append((files, message, parent))
+        return "def456"
+
+    def snapshot(name, url, *, out, today, **_):
+        path = out / f"{name}_{today}.txt"
+        path.write_text("<page>", encoding="utf-8")
+        return path
+    monkeypatch.setattr(server.github, "fetch_knowledge", fetch_knowledge)
+    monkeypatch.setattr(server.github, "commit_files", commit_files)
+    monkeypatch.setattr(knowledge.add_feature, "snapshot", snapshot)
+    monkeypatch.setattr(server.storage, "put", lambda pathname, body: rec["uploads"].append(pathname))
+    monkeypatch.setattr(server.storage, "screenshot_exists", lambda name: False)
+    return rec
+
+
+def test_feature_commits_every_changed_file_once(client, hosted):
+    r = client.post("/api/feature", data=FORM | {"caption": "Agents place calls for you"}, files=SHOT)
+    assert r.status_code == 200, r.text
+    assert r.json()["message"] == "Saved. It will be usable in about a minute, once the site redeploys."
+    [(files, message, parent)] = hosted["commits"]
+    fid = "voice-agents-for-check-calls"
+    assert parent == "abc123" and message == f"Add feature {fid} (verified by Jane Doe (Product Manager))"
+    assert {p for p in files if not p.startswith("knowledge/sources/")} == {
+        "knowledge/claims.yaml", "knowledge/features.yaml", "knowledge/bridge_map.yaml", "knowledge/fact_sheet.md",
+        "knowledge/screenshot_captions.yaml"}
+    assert [p for p in files if p.startswith("knowledge/sources/")] and not any(p.startswith("assets/") for p in files)
+    assert hosted["uploads"] == [f"screenshots/{fid}.png"]
+
+
+def test_feature_validation_error_400_no_commit(client, hosted):
+    r = client.post("/api/feature", data=FORM | {"verified_by": "Jane Doe"})
+    assert r.status_code == 400 and r.json()["error"] == "Value error, write it as 'Name (Role)'"
+    assert not hosted["commits"]
+
+
+def test_main_moved_retries_once_then_409(client, hosted):
+    hosted["moved"] = 2
+    r = client.post("/api/feature", data=FORM | {"caption": "Agents place calls for you"}, files=SHOT)
+    assert r.status_code == 409 and r.json()["error"] == "Someone else saved at the same moment. Try again."
+    assert hosted["fetches"] == 2 and not hosted["uploads"]
+
+
+def test_main_moved_once_then_saved(client, hosted):
+    hosted["moved"] = 1
+    assert client.post("/api/feature", data=FORM).status_code == 200
+    assert hosted["fetches"] == 2 and len(hosted["commits"]) == 1
+
+
+def test_commit_failure_uploads_no_screenshot(client, hosted):
+    hosted["commit_error"] = httpx.HTTPError("GitHub down")
+    r = client.post("/api/feature", data=FORM | {"caption": "Agents place calls for you"}, files=SHOT)
+    assert r.status_code == 502 and "GitHub down" in r.json()["error"] and not hosted["uploads"]
+
+
+def test_duplicate_screenshot_rejected(client, hosted, monkeypatch):
+    monkeypatch.setattr(server.storage, "screenshot_exists", lambda name: True)
+    r = client.post("/api/feature", data=FORM | {"caption": "Agents place calls for you"}, files=SHOT)
+    assert r.status_code == 400 and "already exists" in r.json()["error"] and not hosted["commits"]
+
+
+def test_oversized_screenshot_413(client, hosted):
+    big = {"screenshot": ("big.png", TINY_PNG + b"\0" * (4 * 1024 * 1024), "image/png")}
+    r = client.post("/api/feature", data=FORM | {"caption": "c"}, files=big)
+    assert r.status_code == 413 and r.json()["error"] == "screenshot: keep it under 4 MB"
+
+
+def test_local_mode_writes_working_tree(client, monkeypatch):
+    seen = {}
+
+    def add_feature(f, **kwargs):
+        seen.update(kwargs)
+        return "x", [Path("knowledge/claims.yaml")]
+    monkeypatch.setattr(api.index, "add_feature", add_feature)
+    r = client.post("/api/feature", data=FORM)
+    assert r.status_code == 200 and "root" not in seen and "knowledge/claims.yaml" in r.json()["message"]
+
+
+def test_knowledge_tables_shape(client):
+    body = client.get("/api/knowledge").json()
+    assert set(body) == {"seasons", "features", "claims", "audiences"}
+    assert set(body["claims"][0]) == {"id", "type", "approval", "wording", "checked", "source"}
+    assert {"id", "label"} <= set(body["audiences"][0])
+
+
+def test_feature_date_uses_hemut_tz():
+    utc = datetime.datetime(2026, 11, 30, 3, 0, tzinfo=datetime.timezone.utc)  # 19:00 on the 29th in Los Angeles
+    assert api.index.hemut_today(utc) == datetime.date(2026, 11, 29)
