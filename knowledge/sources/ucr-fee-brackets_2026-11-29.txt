@@ -1,0 +1,104 @@
+# Captured 2026-11-29 from https://plan.ucr.gov/fee-brackets/ in a browser (the site answers 403 to fetch_sources.py): main element's visible text.
+Fee Brackets
+Home / Fee Brackets
+Quick Links
+Do I need to Register?
+Registration Forms
+Register Now
+Every entity subject to UCR is required to register annually with its base state and pay an annual fee to that state. In order for an operation subject to UCR to continue to operate legally, it must complete its UCR registration and pay its UCR fee before January 1 of the registration year. After that date, the registration fee is still due, but a non-registrant may then be subjected to state enforcement action.
+Registration under UCR is relatively simple and can be completed online. The 2027 Registration Portal through the NRS opens October 1, 2026. For registration questions, please call 1-833-UCR-PLAN (1-833-827-7526) or email helpdesk@UCR.gov
+Approved 2027 fees are available below for your reference.
+2027 Fees
+2027 Registration Year fees become effective October 1, 2026
+Fee Bracket B1
+Number of vehicles owned or operated
+0-2
+Fee per entity (Carrier or Forwarder)
+$55.00
+Fee per entity (Broker or Leasing Company)
+$55.00
+Fee Bracket B2
+Number of vehicles owned or operated
+3-5
+Fee per entity (Carrier or Forwarder)
+$167.00
+Fee per entity (Broker or Leasing Company)
+—
+Fee Bracket B3
+Number of vehicles owned or operated
+6-20
+Fee per entity (Carrier or Forwarder)
+$333.00
+Fee per entity (Broker or Leasing Company)
+—
+Fee Bracket B4
+Number of vehicles owned or operated
+21-100
+Fee per entity (Carrier or Forwarder)
+$1,163.00
+Fee per entity (Broker or Leasing Company)
+—
+Fee Bracket B5
+Number of vehicles owned or operated
+101-1000
+Fee per entity (Carrier or Forwarder)
+$5,548.00
+Fee per entity (Broker or Leasing Company)
+—
+Fee Bracket B6
+Number of vehicles owned or operated
+1001+
+Fee per entity (Carrier or Forwarder)
+$54,165.00
+Fee per entity (Broker or Leasing Company)
+—
+Source: Federal Register
+2026 Fees
+Fee Bracket B1
+Number of vehicles owned or operated
+0-2
+Fee per entity (Carrier or Forwarder)
+$46.00
+Fee per entity (Broker or Leasing Company)
+$46.00
+Fee Bracket B2
+Number of vehicles owned or operated
+3-5
+Fee per entity (Carrier or Forwarder)
+$138.00
+Fee per entity (Broker or Leasing Company)
+—
+Fee Bracket B3
+Number of vehicles owned or operated
+6-20
+Fee per entity (Carrier or Forwarder)
+$276.00
+Fee per entity (Broker or Leasing Company)
+—
+Fee Bracket B4
+Number of vehicles owned or operated
+21-100
+Fee per entity (Carrier or Forwarder)
+$963.00
+Fee per entity (Broker or Leasing Company)
+—
+Fee Bracket B5
+Number of vehicles owned or operated
+101-1000
+Fee per entity (Carrier or Forwarder)
+$4,592.00
+Fee per entity (Broker or Leasing Company)
+—
+Fee Bracket B6
+Number of vehicles owned or operated
+1001+
+Fee per entity (Carrier or Forwarder)
+$44,836.00
+Fee per entity (Broker or Leasing Company)
+—
+Source: Federal Register
+Updating Your DOT Registration or Authority
+Any time a carrier or other regulated entity changes its name or address, or other details in their record, they should update their US DOT and operating authority record with FMCSA in a timely manner. In addition, FMCSA requires all entities under its jurisdiction to update their information every two years.
+Learn More
+About UCR
+The UCR Plan is the organization of State, Federal and industry representatives responsible for developing, implementing and administering the UCR Agreement. The UCR Agreement is the interstate agreement, developed under the UCR Plan, governing the collection and distribution of registration information and fees generated under the UCR Agreement.

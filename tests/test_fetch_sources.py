@@ -48,6 +48,13 @@ def test_snapshot_writes_text_and_html(tmp_path):
     assert (tmp_path / "voice_2026-11-06.html").read_text() == "<p>Hi</p>"
 
 
+def test_snapshot_keeps_pdf_as_pdf(tmp_path):
+    path = fetch_sources.snapshot("memo", "https://hemut.com/x", out=tmp_path, today=datetime.date(2026, 11, 6),
+                                  client=FakeClient("%PDF-1.7", "application/pdf"))
+    assert path == tmp_path / "memo_2026-11-06.pdf" and path.read_text() == "%PDF-1.7"
+    assert [p.name for p in tmp_path.iterdir()] == ["memo_2026-11-06.pdf"]
+
+
 def test_snapshot_refuses_existing_dated_file(tmp_path):
     (tmp_path / "voice_2026-11-06.txt").write_text("cited")
     with pytest.raises(FileExistsError):

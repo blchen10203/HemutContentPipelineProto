@@ -85,6 +85,21 @@
   feature: driver-settlements
   audiences: [back-office, fleet-owner]
 
+# The two year-end renewals sell different hemut_feature wordings, so both fit in one week.
+- tag: ucr-registration
+  pain: The yearly UCR registration is easy to forget, and the proof of it ends up buried in someone's inbox
+  hemut_feature: Registrations, permits and driver files kept in one place, flagged before they lapse
+  claim_ids: [feature-document-storage, hemi-desk-pod-paperwork, ucr-registration-due]
+  feature: expiring-documents
+  audiences: [back-office, fleet-owner]
+
+- tag: ifta-renewal
+  pain: The IFTA license renewal gets left late, and the old license and decals quietly run out
+  hemut_feature: Expiring documents turn into a renewal task before they lapse
+  claim_ids: [feature-compliance-expiry, hemi-desk-pod-paperwork, ifta-renewal-due]
+  feature: expiring-documents
+  audiences: [back-office, fleet-owner]
+
 # Hurricane season shares the winter-weather angles and claims.
 - tag: hurricane-season
   pain: Storm delays push loads late and customers call the office for updates

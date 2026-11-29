@@ -1,7 +1,8 @@
 """Snapshot Hemut source pages into knowledge/sources/<name>_<YYYY-MM-DD>.txt.
 
 HTML pages also keep the untouched response as <name>_<date>.html; the .txt is its visible text,
-extracted the same way every run so dated snapshots diff cleanly. Claims cite these files.
+extracted the same way every run so dated snapshots diff cleanly. PDFs are saved as <name>_<date>.pdf.
+Claims cite these files.
 
 Run: python fetch_sources.py [name ...]   (no names: every URL below)
 """
@@ -20,6 +21,9 @@ URLS = {
     "nhc-climo": "https://www.nhc.noaa.gov/climo/",  # official Atlantic hurricane season dates
     "irs-i2290": "https://www.irs.gov/instructions/i2290",  # Form 2290 due date (heavy vehicle use tax)
     "irs-i1099mec": "https://www.irs.gov/instructions/i1099mec",  # Form 1099-NEC filing deadline
+    # plan.ucr.gov/fee-brackets (UCR due date) answers 403 here: its snapshot was captured in a browser.
+    # IFTA renewal memo quoting R655/R630; its file name carries the year, so update it each October.
+    "iftach-renewal-grace": "https://www.iftach.org/bulletins/2027%20Renewal%20Grace%20Period.pdf",
 }
 OUT = Path(__file__).parent / "knowledge" / "sources"
 SKIP = {"script", "style", "noscript", "template", "svg"}
@@ -78,6 +82,10 @@ def snapshot(name: str, url: str, *, out: Path = OUT, today: datetime.date | Non
     if "html" in r.headers.get("content-type", ""):
         (out / f"{name}_{day}.html").write_bytes(r.content)
         txt.write_text(html_to_text(r.text), encoding="utf-8", newline="\n")
+    elif "pdf" in r.headers.get("content-type", ""):
+        # shortcut: kept as the untouched PDF with no .txt beside it; add a PDF text extractor if a claim must be grepped
+        txt = out / f"{name}_{day}.pdf"
+        txt.write_bytes(r.content)
     else:
         txt.write_bytes(r.content)
     return txt
@@ -93,8 +101,7 @@ def main(names: list[str] | None = None):
         raise SystemExit(f"Snapshots for {today} already exist, delete them to refetch: {existing}")
     with httpx.Client(follow_redirects=True, timeout=30, headers={"User-Agent": "Mozilla/5.0"}) as client:
         for name, url in urls.items():
-            snapshot(name, url, out=OUT, client=client)
-            print(f"{name}: {url} -> {name}_{today}.txt")
+            print(f"{name}: {url} -> {snapshot(name, url, out=OUT, client=client).name}")
 
 
 if __name__ == "__main__":

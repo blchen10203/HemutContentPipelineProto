@@ -3,8 +3,6 @@
 # Every date here comes from the source_url page. verified_by stays null until a human checks it.
 #
 # Left out because no official page gives a recurring date (2026-10-24):
-# - UCR renewal: plan.ucr.gov says the 2027 portal opens October 1, 2026, but no official page fetched states the deadline
-#   (plan.ucr.gov answered 403 on 2026-10-26).
 # - CVSA International Roadcheck, Operation Safe Driver Week, Brake Safety Week: dates are set each year, not fixed.
 # - Peak season, produce season: no official source defines the dates.
 # Left out (2026-10-26), from research/hemut_market_brief_2026-10.md section 5:
@@ -92,3 +90,27 @@
   source_url: https://www.nhc.noaa.gov/climo/
   checked: 2026-10-26
   verified_by: Bryan Chen
+
+# UCR Plan fee page: register and pay "before January 1 of the registration year"; "The 2027 Registration Portal through
+# the NRS opens October 1, 2026." The window is that registration period. The October 1 opening is stated for 2027 only:
+# recheck it each fall (knowledge/sources/ucr-fee-brackets_2026-11-29.txt).
+- id: ucr-registration
+  name: UCR annual registration (due before January 1)
+  start: "10-01"
+  end: "12-31"
+  lead_days: 0
+  source_url: https://plan.ucr.gov/fee-brackets
+  checked: 2026-11-29
+  verified_by: null
+
+# IFTA, Inc. renewal memo (Articles of Agreement R655.200 and R630): renewals "MUST BE FILED WITH YOUR BASE JURISDICTION
+# BEFORE THE END OF" the year; January and February are a grace period to display the new decals, not to file; renewed
+# credentials may be used two months before they take effect. The window is those two months.
+- id: ifta-renewal
+  name: IFTA license and decal renewal (filed before year end)
+  start: "11-01"
+  end: "12-31"
+  lead_days: 0
+  source_url: https://www.iftach.org/bulletins/2027%20Renewal%20Grace%20Period.pdf
+  checked: 2026-11-29
+  verified_by: null

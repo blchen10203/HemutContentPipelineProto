@@ -948,6 +948,30 @@
   checked: 2026-11-27
   requires_approval: false
 
+# UCR Plan fee page: "it must complete its UCR registration and pay its UCR fee before January 1 of the registration year.
+# After that date, the registration fee is still due, but a non-registrant may then be subjected to state enforcement action."
+- id: ucr-registration-due
+  type: deadline
+  value: "Before January 1 of the registration year"
+  phrasings: ["UCR registration and the yearly fee are due before January 1 of the registration year", "Carriers subject to UCR register and pay each year before January 1"]
+  context: "After January 1 the fee is still due and an unregistered carrier may face state enforcement. Hemut does not register carriers for UCR or pay the fee: never say or imply it does."
+  source_url: https://plan.ucr.gov/fee-brackets
+  source_snapshot: knowledge/sources/ucr-fee-brackets_2026-11-29.txt
+  checked: 2026-11-29
+  requires_approval: false
+
+# IFTA, Inc. memo "IFTA Credential Grace Period" (October 1, 2026), quoting Articles of Agreement R655.200: renewals must be
+# filed with the base jurisdiction before the end of the year; the January–February grace period is for display only.
+- id: ifta-renewal-due
+  type: deadline
+  value: "Before the end of the year; January and February are a grace period for displaying the renewed decals"
+  phrasings: ["IFTA license renewals must be filed with the base jurisdiction before the end of the year", "The January–February IFTA grace period is for displaying renewed decals, not for filing the renewal"]
+  context: "The base jurisdiction confirms its own renewal steps. Hemut does not file IFTA license renewals: never say or imply it does."
+  source_url: https://www.iftach.org/bulletins/2027%20Renewal%20Grace%20Period.pdf
+  source_snapshot: knowledge/sources/iftach-renewal-grace_2026-11-29.pdf
+  checked: 2026-11-29
+  requires_approval: false
+
 # ---------------------------------------------------------------- Customers (approved by Chelsey Sheng, 2026-10-27)
 
 - id: customer-meiborg-brothers
