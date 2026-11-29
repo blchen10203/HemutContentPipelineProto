@@ -9,6 +9,7 @@ sys.path.insert(0, str(ROOT))  # the pipeline modules live at the repo root
 from dotenv import load_dotenv  # noqa: E402
 import datetime  # noqa: E402
 import hmac  # noqa: E402
+import mimetypes  # noqa: E402
 import shutil  # noqa: E402
 import tempfile  # noqa: E402
 
@@ -66,6 +67,7 @@ def draft(req: DraftRequest):
         raise HTTPException(400, f"no plan item {req.index} for the week of {req.week}")
     # Own folder per request (requests can share a warm instance); sits next to SCREENSHOTS_DIR in /tmp, so each
     # draft-N.md's ../../screenshots/<name> link still resolves inside Blob.
+    storage.sync_screenshots(generate.SCREENSHOTS)  # pick_image needs the files on disk
     out_root = Path(tempfile.mkdtemp(prefix="runs-")) if storage.blob_enabled() else generate.OUT
     try:
         return result_view(run_brief(items[req.index].brief, out_root=out_root))
@@ -76,6 +78,18 @@ def draft(req: DraftRequest):
             for run_dir in out_root.iterdir():
                 storage.upload_run(run_dir)
             shutil.rmtree(out_root, ignore_errors=True)
+
+
+@gated.get("/api/image")
+def image(name: str) -> Response:
+    if not name or name != Path(name).name or "\\" in name or name in (".", ".."):
+        raise HTTPException(400, "not a file name")
+    storage.sync_screenshots(generate.SCREENSHOTS)
+    path = generate.SCREENSHOTS / name
+    if not path.is_file():
+        raise HTTPException(404, "no such screenshot")
+    return Response(path.read_bytes(), media_type=mimetypes.guess_type(name)[0] or "application/octet-stream",
+                    headers={"Cache-Control": "private, max-age=3600", "X-Content-Type-Options": "nosniff"})
 
 
 app.include_router(gated)  # last, after every gated route is declared

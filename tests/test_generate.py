@@ -386,3 +386,13 @@ def test_meta_is_written_even_if_a_draft_file_fails(tmp_path, pool, monkeypatch)
         run(FakeClient(ANGLES, GOOD), tmp_path, SEASONAL)
     (run_dir,) = run_dirs(tmp_path)
     assert json.loads((run_dir / "meta.json").read_text(encoding="utf-8"))["usage"]["total"]["calls"]  # the cost record survives
+
+
+def test_screenshots_dir_env_override(tmp_path):
+    # a fresh interpreter: SCREENSHOTS is read once at import, and conftest patches it in this one
+    import os
+    import subprocess
+    import sys
+    out = subprocess.run([sys.executable, "-c", "import generate; print(generate.SCREENSHOTS)"],
+                         env={**os.environ, "SCREENSHOTS_DIR": str(tmp_path)}, capture_output=True, text=True, check=True)
+    assert out.stdout.strip() == str(tmp_path)

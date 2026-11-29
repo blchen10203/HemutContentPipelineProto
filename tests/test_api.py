@@ -163,6 +163,46 @@ def test_run_uploaded_even_on_error(client, monkeypatch):
     monkeypatch.setenv("BLOB_READ_WRITE_TOKEN", "test")
     monkeypatch.setattr(api.index, "run_brief", run_brief)
     monkeypatch.setattr(server.storage, "upload_run", lambda run_dir: uploaded.append(run_dir.name))
+    monkeypatch.setattr(server.storage, "sync_screenshots", lambda dest: None)
     r = client.post("/api/draft", json={"week": IFTA_WEEK.isoformat(), "index": 0})
     assert r.status_code == 502 and r.json()["error"] == "RuntimeError: API down"
     assert uploaded == ["20261129-run"]
+
+
+# ---------------------------------------------------------------- screenshots
+
+from conftest import TINY_PNG  # noqa: E402
+
+
+def test_image_served_locally(client, shots_dir):
+    (shots_dir / "board-a.png").write_bytes(TINY_PNG)
+    r = client.get("/api/image", params={"name": "board-a.png"})
+    assert r.status_code == 200 and r.content == TINY_PNG and r.headers["content-type"] == "image/png"
+
+
+@pytest.mark.parametrize("name", ["../.env", "..\\.env", "a/b.png", ".."])
+def test_image_rejects_path_tricks(client, name):
+    assert client.get("/api/image", params={"name": name}).status_code == 400
+
+
+def test_image_unknown_404(client):
+    assert client.get("/api/image", params={"name": "nope.png"}).status_code == 404
+
+
+def test_screenshot_exists_locally(shots_dir):
+    (shots_dir / "board-a.png").write_bytes(TINY_PNG)
+    assert server.storage.screenshot_exists("board-a.png") and not server.storage.screenshot_exists("nope.png")
+
+
+def test_sync_screenshots_skips_when_folder_has_files(monkeypatch, tmp_path):
+    (tmp_path / "x.png").write_bytes(TINY_PNG)
+    monkeypatch.setenv("BLOB_READ_WRITE_TOKEN", "test")
+    monkeypatch.setattr(server.storage, "_download_all", lambda prefix: pytest.fail("should not list Blob"))
+    server.storage.sync_screenshots(tmp_path)
+
+
+def test_sync_screenshots_downloads_into_empty_folder(monkeypatch, tmp_path):
+    monkeypatch.setenv("BLOB_READ_WRITE_TOKEN", "test")
+    monkeypatch.setattr(server.storage, "_download_all", lambda prefix: {"screenshots/a.png": TINY_PNG})
+    server.storage.sync_screenshots(tmp_path / "shots")
+    assert (tmp_path / "shots" / "a.png").read_bytes() == TINY_PNG

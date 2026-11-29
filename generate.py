@@ -33,7 +33,8 @@ DRAFT_WORKERS = N_ANGLES  # one thread per angle's draft chain
 MAX_RETRIES = 2
 PROMPTS = ROOT / "prompts"
 OUT = ROOT / "out" / "runs"
-SCREENSHOTS = ROOT / "assets" / "screenshots"  # local only (gitignored): no folder means ads get no image
+# local only (gitignored): no folder means ads get no image. On Vercel SCREENSHOTS_DIR=/tmp/screenshots, filled from Blob.
+SCREENSHOTS = Path(os.environ.get("SCREENSHOTS_DIR") or ROOT / "assets" / "screenshots")
 # Command staging screenshots (2026-11-03, retina PNGs) a Mode B ad may get at random. Each was checked: no real-looking
 # names or emails, no staging test data (QA Freight Co, ALEX-TEST, junk notes, test agents), no empty screen. In 01 and
 # 02 the sidebar's tenant name (a real customer) is painted over. A file not listed is never used; the others failed a check.
