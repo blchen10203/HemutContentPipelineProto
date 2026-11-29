@@ -1,0 +1,33 @@
+:root { color-scheme: light dark; --line: #8884; --accent: #2457c5; --muted: #777; }
+body { font-family: system-ui, sans-serif; line-height: 1.5; margin: 0; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+h1 { margin-bottom: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85em; }
+nav[role="tablist"] { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 16px 0; }
+nav button { border: 0; background: none; padding: 8px 14px; cursor: pointer; border-bottom: 2px solid transparent; font: inherit; color: inherit; }
+nav button[aria-selected="true"] { border-bottom-color: var(--accent); font-weight: 600; }
+label { display: block; margin: 10px 0; max-width: 700px; }
+label input:not([type="checkbox"]), label textarea { display: block; width: 100%; padding: 6px 8px; margin-top: 4px; font: inherit; box-sizing: border-box; }
+label.check { display: inline-block; margin-right: 16px; }
+fieldset { border: 1px solid var(--line); max-width: 700px; }
+button { font: inherit; padding: 6px 14px; cursor: pointer; }
+button.primary { background: var(--accent); color: white; border: 0; border-radius: 4px; }
+button:disabled { opacity: 0.6; cursor: default; }
+.row { display: flex; gap: 8px; margin: 8px 0; }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin: 12px 0; max-width: 700px; }
+.card h4 { margin: 8px 0; font-size: 1.15em; }
+.card .body { white-space: pre-wrap; }
+.card figure { margin: 0 0 8px; }
+.card img { max-height: 450px; max-width: 100%; display: block; }
+.card figcaption { color: var(--muted); font-size: 0.9em; }
+.badge { background: #f0a020; color: #222; border-radius: 4px; padding: 2px 8px; font-size: 0.85em; }
+.error { color: #c62828; }
+.success { color: #2e7d32; }
+.info { color: var(--accent); }
+.status { font-weight: 600; }
+.plan li { margin-bottom: 10px; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 0.85em; }
+th, td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+pre { white-space: pre-wrap; }
